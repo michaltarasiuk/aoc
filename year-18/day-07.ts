@@ -15,10 +15,8 @@ const steps = input
   .split("\n")
   .map(parseStep)
   .reduce<Map<string, Set<string>>>((acc, {before, after}) => {
-    if (!acc.has(before)) acc.set(before, new Set())
-    if (!acc.has(after)) acc.set(after, new Set())
-
-    acc.get(after)!.add(before)
+    acc.getOrInsertComputed(before, () => new Set())
+    acc.getOrInsertComputed(after, () => new Set()).add(before)
     return acc
   }, new Map())
 

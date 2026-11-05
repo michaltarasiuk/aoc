@@ -20,9 +20,7 @@ function traceWirePath(path: ReturnType<typeof parseWirePath>) {
     for (let i = 0; i < distance; i++, steps++) {
       x += dx
       y += dy
-      if (!visitedCoords.has(`${x},${y}`)) {
-        visitedCoords.set(`${x},${y}`, steps + 1)
-      }
+      visitedCoords.getOrInsert(`${x},${y}`, steps + 1)
     }
   }
   return visitedCoords

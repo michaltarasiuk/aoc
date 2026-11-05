@@ -18,7 +18,7 @@ for (const l of input.split("\n")) {
 function calcSignalOrParse(s: string, cache: Map<string, number>) {
   const parsed = Number(s)
   if (Number.isNaN(parsed)) {
-    return cache.get(s) ?? cache.set(s, calcSignal(s, cache)).get(s)!
+    return cache.getOrInsertComputed(s, () => calcSignal(s, cache))
   }
   return parsed
 }
