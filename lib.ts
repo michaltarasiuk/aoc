@@ -1,20 +1,15 @@
 export async function fetchInput(year: number, day: number) {
-  const path = `year-${year % 100}/day-${String(day).padStart(2, "0")}`
-  const cache = Bun.file(`${import.meta.dir}/inputs/${path}.txt`)
-  if (await cache.exists()) {
-    return cache.text()
-  }
-  const session = process.env.session ?? raise("Missing session env variable")
+  const cache = Bun.file(`${import.meta.dir}/inputs/${year}/${String(day).padStart(2, "0")}.txt`)
+  if (await cache.exists()) return cache.text()
+
   const response = await fetch(`https://adventofcode.com/${year}/day/${day}/input`, {
     headers: {
-      Accept: "text/plain",
-      Cookie: `session=${session}`,
+      Cookie: `session=${Bun.env.session ?? raise("Missing session env variable")}`,
       "User-Agent": "github.com/michaltarasiuk/aoc",
     },
   })
-  if (!response.ok) {
-    raise(`Failed to fetch input: ${response.status} ${response.statusText}`)
-  }
+  if (!response.ok) raise(`Failed to fetch input: ${response.status}`)
+
   const input = (await response.text()).trimEnd()
   await Bun.write(cache, input)
   return input
