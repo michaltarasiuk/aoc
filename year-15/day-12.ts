@@ -2,7 +2,7 @@ import assert from "node:assert"
 
 import {fetchInput, isRecord} from "../lib.ts"
 
-const input = await fetchInput(import.meta)
+const input = await fetchInput(2015, 12)
 
 const numbers: number[] = []
 const numbersWithoutRed: number[] = []

@@ -2,7 +2,7 @@ import assert from "node:assert"
 
 import {fetchInput, raise} from "../lib.ts"
 
-const input = await fetchInput(import.meta)
+const input = await fetchInput(2017, 12)
 
 function parseProgram(program: string) {
   const [id, connections] = program.split(" <-> ")

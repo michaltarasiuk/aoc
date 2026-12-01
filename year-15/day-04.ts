@@ -3,7 +3,7 @@ import crypto from "node:crypto"
 
 import {fetchInput} from "../lib.ts"
 
-const input = await fetchInput(import.meta)
+const input = await fetchInput(2015, 4)
 
 function md5(data: crypto.BinaryLike) {
   return crypto.createHash("md5").update(data).digest("hex")

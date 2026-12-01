@@ -2,7 +2,7 @@ import assert from "node:assert"
 
 import {fetchInput} from "../lib.ts"
 
-const input = await fetchInput(import.meta)
+const input = await fetchInput(2015, 7)
 
 function parseInstruction(instruction: string) {
   return [...(instruction.match(/[A-Z]+/) ?? []), ...(instruction.match(/([a-z]|[0-9])+/g) ?? [])]

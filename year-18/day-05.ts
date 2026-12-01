@@ -2,7 +2,7 @@ import assert from "node:assert"
 
 import {fetchInput} from "../lib.ts"
 
-const input = await fetchInput(import.meta)
+const input = await fetchInput(2018, 5)
 
 function reactPolymer(polymer: string) {
   const reactionRe = /(\w)(\1)/gi

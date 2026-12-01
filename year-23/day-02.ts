@@ -2,7 +2,7 @@ import assert from "node:assert"
 
 import {fetchInput, isKeyof} from "../lib.ts"
 
-const input = await fetchInput(import.meta)
+const input = await fetchInput(2023, 2)
 
 const lines = input.split("\n")
 const games = lines.map(l =>

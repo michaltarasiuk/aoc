@@ -2,7 +2,7 @@ import assert from "node:assert"
 
 import {fetchInput, raise} from "../lib.ts"
 
-const input = await fetchInput(import.meta)
+const input = await fetchInput(2021, 5)
 
 function parseVent(l: string) {
   const ventRe = /^(\d+),(\d+) -> (\d+),(\d+)$/

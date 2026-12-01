@@ -2,7 +2,7 @@ import assert from "node:assert"
 
 import {fetchInput, frequencies, raise, stringToCodePoints} from "../lib.ts"
 
-const input = await fetchInput(import.meta)
+const input = await fetchInput(2016, 4)
 
 function calcChecksum(...chars: string[]) {
   return [...frequencies(chars)]

@@ -2,7 +2,7 @@ import assert from "node:assert"
 
 import {fetchInput} from "../lib.ts"
 
-const input = await fetchInput(import.meta)
+const input = await fetchInput(2016, 1)
 
 function createCoords() {
   const dirs = {n: 0, e: 0, s: 0, w: 0}

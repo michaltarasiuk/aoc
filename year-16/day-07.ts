@@ -2,7 +2,7 @@ import assert from "node:assert"
 
 import {fetchInput} from "../lib.ts"
 
-const input = await fetchInput(import.meta)
+const input = await fetchInput(2016, 7)
 
 const abbaRe = /(\w)((?!\1)\w)\2\1/
 const abaRe = /(\w)((?!\1)\w)\1.* .*\2\1\2.*/

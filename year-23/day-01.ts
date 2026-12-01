@@ -2,7 +2,7 @@ import assert from "node:assert"
 
 import {fetchInput, raise} from "../lib.ts"
 
-const input = await fetchInput(import.meta)
+const input = await fetchInput(2023, 1)
 
 const digitRe = /\d/
 const lastDigitRe = new RegExp(`.*(${digitRe.source})`)

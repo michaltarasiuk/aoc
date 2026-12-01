@@ -2,7 +2,7 @@ import assert from "node:assert"
 
 import {fetchInput, raise} from "../lib.ts"
 
-const input = await fetchInput(import.meta)
+const input = await fetchInput(2017, 8)
 
 function parseInstruction(i: string) {
   const instructionRe = /^(\w+) (inc|dec) (-?\d+) if (\w+) ([!<>=]=?) (-?\d+)$/

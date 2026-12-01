@@ -2,7 +2,7 @@ import assert from "node:assert"
 
 import {fetchInput} from "../lib.ts"
 
-const input = await fetchInput(import.meta)
+const input = await fetchInput(2015, 10)
 
 function lookAndSay(s: string, times: number) {
   for (let i = 0; i < times; i++) {

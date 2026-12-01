@@ -2,7 +2,7 @@ import assert from "node:assert"
 
 import {castArray, fetchInput, isDefined} from "../lib.ts"
 
-const input = await fetchInput(import.meta)
+const input = await fetchInput(2022, 13)
 
 type Packet = (Packet | number)[]
 

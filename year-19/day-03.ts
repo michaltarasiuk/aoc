@@ -2,7 +2,7 @@ import assert from "node:assert"
 
 import {fetchInput} from "../lib.ts"
 
-const input = await fetchInput(import.meta)
+const input = await fetchInput(2019, 3)
 
 const MOVES = {R: [1, 0], L: [-1, 0], U: [0, 1], D: [0, -1]} as const
 

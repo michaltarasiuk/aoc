@@ -2,7 +2,7 @@ import assert from "node:assert"
 
 import {fetchInput} from "../lib.ts"
 
-const input = await fetchInput(import.meta)
+const input = await fetchInput(2021, 6)
 
 function simulateLanternFishGrowth([...fishTimers]: number[], days: number) {
   for (let day = 1; day <= days; day++) {

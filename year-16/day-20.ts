@@ -2,7 +2,7 @@ import assert from "node:assert"
 
 import {fetchInput, isDefined, raise} from "../lib.ts"
 
-const input = await fetchInput(import.meta)
+const input = await fetchInput(2016, 20)
 
 type Range = ReturnType<typeof parseRange>
 

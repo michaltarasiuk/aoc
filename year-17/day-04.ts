@@ -2,7 +2,7 @@ import assert from "node:assert"
 
 import {fetchInput} from "../lib.ts"
 
-const input = await fetchInput(import.meta)
+const input = await fetchInput(2017, 4)
 
 function hasUniqueWords(words: string[]) {
   return words.length === new Set(words).size

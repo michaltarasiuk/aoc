@@ -2,7 +2,7 @@ import assert from "node:assert"
 
 import {fetchInput} from "../lib.ts"
 
-const input = await fetchInput(import.meta)
+const input = await fetchInput(2024, 5)
 
 const [rules, updates] = input.split("\n\n").map(p => p.split("\n"))
 

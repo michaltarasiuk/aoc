@@ -2,7 +2,7 @@ import assert from "node:assert"
 
 import {chunkEvery, fetchInput, frequencies} from "../lib.ts"
 
-const input = await fetchInput(import.meta)
+const input = await fetchInput(2019, 9)
 
 const WIDE = 25
 const TALL = 6

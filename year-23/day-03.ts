@@ -2,7 +2,7 @@ import assert from "node:assert"
 
 import {fetchInput, isDefined} from "../lib.ts"
 
-const input = await fetchInput(import.meta)
+const input = await fetchInput(2023, 3)
 
 type Layer = string[][]
 

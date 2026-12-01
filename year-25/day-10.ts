@@ -2,7 +2,7 @@ import assert from "node:assert"
 
 import {fetchInput} from "../lib.ts"
 
-const input = await fetchInput(import.meta)
+const input = await fetchInput(2025, 10)
 
 const LIGHT_ON = "#"
 const LIGHT_OFF = "."

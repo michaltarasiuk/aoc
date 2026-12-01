@@ -2,7 +2,7 @@ import assert from "node:assert"
 
 import {fetchInput, permute, raise} from "../lib.ts"
 
-const input = await fetchInput(import.meta)
+const input = await fetchInput(2015, 9)
 
 function parseDistance(l: string) {
   const distanceRe = /^(\w+) to (\w+) = (\d+)$/

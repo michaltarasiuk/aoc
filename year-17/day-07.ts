@@ -2,7 +2,7 @@ import assert from "node:assert"
 
 import {fetchInput, raise} from "../lib.ts"
 
-const input = await fetchInput(import.meta)
+const input = await fetchInput(2017, 7)
 
 const programRe = /(\w+|\d+)/g
 const programs = input.split("\n").map(p => {

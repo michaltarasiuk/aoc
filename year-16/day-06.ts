@@ -2,7 +2,7 @@ import assert from "node:assert"
 
 import {fetchInput, frequencies} from "../lib.ts"
 
-const input = await fetchInput(import.meta)
+const input = await fetchInput(2016, 6)
 
 function decodeMessage(cols: string[][], compareFn = (a: number, b: number) => a - b) {
   return cols.reduce((decodedMessage, columnChars) => {

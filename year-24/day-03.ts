@@ -2,7 +2,7 @@ import assert from "node:assert"
 
 import {fetchInput} from "../lib.ts"
 
-const input = await fetchInput(import.meta)
+const input = await fetchInput(2024, 3)
 
 const multiplyRe = /mul\((\d+),(\d+)\)/g
 const multiplyRe2 = /mul\((\d+),(\d+)\)|don't\(\)|do\(\)/g

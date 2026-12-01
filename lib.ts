@@ -1,11 +1,11 @@
-export async function fetchInput(meta: ImportMeta) {
-  const [path, year, day] = meta.url.match(/year-(\d+)\/day-(\d+)/) ?? raise("Invalid path")
+export async function fetchInput(year: number, day: number) {
+  const path = `year-${year % 100}/day-${String(day).padStart(2, "0")}`
   const cache = Bun.file(`${import.meta.dir}/inputs/${path}.txt`)
   if (await cache.exists()) {
     return cache.text()
   }
   const session = process.env.session ?? raise("Missing session env variable")
-  const response = await fetch(`https://adventofcode.com/20${year}/day/${Number(day)}/input`, {
+  const response = await fetch(`https://adventofcode.com/${year}/day/${day}/input`, {
     headers: {
       Accept: "text/plain",
       Cookie: `session=${session}`,

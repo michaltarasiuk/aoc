@@ -2,7 +2,7 @@ import assert from "node:assert"
 
 import {fetchInput, stringToCodePoints} from "../lib.ts"
 
-const input = await fetchInput(import.meta)
+const input = await fetchInput(2015, 11)
 
 function hasIncreasingStraightOf3Chars(s: string) {
   return stringToCodePoints(s).some((_, i, codePoints) => {

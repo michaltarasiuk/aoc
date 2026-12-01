@@ -2,7 +2,7 @@ import assert from "node:assert"
 
 import {fetchInput, raise} from "../lib.ts"
 
-const input = await fetchInput(import.meta)
+const input = await fetchInput(2017, 18)
 
 const instructionRe = /^(\w{3}) (\w)(?: (\S+))?$/
 const instructions = input.split("\n").map(l => {

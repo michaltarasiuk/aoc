@@ -2,7 +2,7 @@ import assert from "node:assert"
 
 import {fetchInput, frequencies} from "../lib.ts"
 
-const input = await fetchInput(import.meta)
+const input = await fetchInput(2023, 7)
 
 const CARDS = ["2", "3", "4", "5", "6", "7", "8", "9", "T", "J", "Q", "K", "A"]
 const HAND_TYPES = {

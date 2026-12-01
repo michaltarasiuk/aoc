@@ -2,7 +2,7 @@ import assert from "node:assert"
 
 import {fetchInput} from "../lib.ts"
 
-const input = await fetchInput(import.meta)
+const input = await fetchInput(2022, 5)
 
 function parseInstruction(i: string) {
   const instructionRe = /^move (\d+) from (\d+) to (\d+)$/

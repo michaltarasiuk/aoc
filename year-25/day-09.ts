@@ -2,7 +2,7 @@ import assert from "node:assert"
 
 import {fetchInput} from "../lib.ts"
 
-const input = await fetchInput(import.meta)
+const input = await fetchInput(2025, 9)
 
 function calcArea<T extends (typeof redTiles)[number]>(a: T, b: T) {
   return (Math.abs(a.x - b.x) + 1) * (Math.abs(a.y - b.y) + 1)

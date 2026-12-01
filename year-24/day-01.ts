@@ -2,7 +2,7 @@ import assert from "node:assert"
 
 import {fetchInput, frequencies, raise} from "../lib.ts"
 
-const input = await fetchInput(import.meta)
+const input = await fetchInput(2024, 1)
 
 const locations = input.split("\n").map(ln => {
   const locationPairRe = /^(\d+) {3}(\d+)$/

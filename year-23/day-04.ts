@@ -2,7 +2,7 @@ import assert from "node:assert"
 
 import {fetchInput} from "../lib.ts"
 
-const input = await fetchInput(import.meta)
+const input = await fetchInput(2023, 4)
 
 function countTotalCards(cards: Map<number, Set<number>>, ids = cards.keys().toArray()): number {
   return ids.reduce((acc, id) => {

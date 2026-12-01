@@ -2,7 +2,7 @@ import assert from "node:assert"
 
 import {fetchInput} from "../lib.ts"
 
-const input = await fetchInput(import.meta)
+const input = await fetchInput(2024, 13)
 
 type Buttons = [A: [x: number, y: number], B: [x: number, y: number]]
 type Shape = [...Buttons, Prize: [X: number, Y: number]]

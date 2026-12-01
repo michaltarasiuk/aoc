@@ -2,7 +2,7 @@ import assert from "node:assert"
 
 import {fetchInput, isDefined, raise} from "../lib.ts"
 
-const input = await fetchInput(import.meta)
+const input = await fetchInput(2018, 4)
 
 function parseRecord(record: string) {
   const recordRe = /^\[(\d{4}-\d{2}-\d{2} \d{2}:\d{2})\] (.+)$/

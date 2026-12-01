@@ -2,7 +2,7 @@ import assert from "node:assert"
 
 import {fetchInput, raise} from "../lib.ts"
 
-const input = await fetchInput(import.meta)
+const input = await fetchInput(2020, 2)
 
 const passwordRe = /^(\d+)-(\d+) (\w): (\w+)$/
 const passwords = input.split("\n").map(l => {

@@ -2,7 +2,7 @@ import assert from "node:assert"
 
 import {fetchInput} from "../lib.ts"
 
-const input = await fetchInput(import.meta)
+const input = await fetchInput(2019, 1)
 
 function calcFuel(mass: number) {
   return Math.floor(mass / 3) - 2

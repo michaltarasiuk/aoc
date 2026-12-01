@@ -2,7 +2,7 @@ import assert from "node:assert"
 
 import {fetchInput} from "../lib.ts"
 
-const input = await fetchInput(import.meta)
+const input = await fetchInput(2021, 7)
 
 function* getPositionRange(positions: number[]) {
   for (let i = Math.min(...positions); i <= Math.max(...positions); i++) {

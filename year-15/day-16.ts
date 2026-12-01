@@ -2,7 +2,7 @@ import assert from "node:assert"
 
 import {fetchInput, isKeyof, raise} from "../lib.ts"
 
-const input = await fetchInput(import.meta)
+const input = await fetchInput(2015, 16)
 
 const TICKER_TAPE = {
   children: 3,

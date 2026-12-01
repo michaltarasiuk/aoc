@@ -2,7 +2,7 @@ import assert from "node:assert"
 
 import {fetchInput, frequencies, transpose} from "../lib.ts"
 
-const input = await fetchInput(import.meta)
+const input = await fetchInput(2021, 3)
 
 function mostCommonBit(bits: string[]) {
   const frequency = frequencies(bits)

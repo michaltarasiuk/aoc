@@ -2,7 +2,7 @@ import assert from "node:assert"
 
 import {fetchInput, raise} from "../lib.ts"
 
-const input = await fetchInput(import.meta)
+const input = await fetchInput(2018, 7)
 
 function parseStep(step: string) {
   const stepRe = /^Step (\w) must be finished before step (\w) can begin.$/

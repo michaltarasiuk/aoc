@@ -2,7 +2,7 @@ import assert from "node:assert"
 
 import {fetchInput, raise} from "../lib.ts"
 
-const input = await fetchInput(import.meta)
+const input = await fetchInput(2017, 13)
 
 function isCaught({depth, range}: {depth: number; range: number}, delay = 0) {
   return (depth + delay) % (2 * range - 2) === 0

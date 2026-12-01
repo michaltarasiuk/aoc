@@ -2,7 +2,7 @@ import assert from "node:assert"
 
 import {fetchInput, isDefined} from "../lib.ts"
 
-const input = await fetchInput(import.meta)
+const input = await fetchInput(2025, 8)
 
 const SHORTEST_CONNECTIONS = 1_000
 const TOP_CIRCUITS = 3

@@ -2,7 +2,7 @@ import assert from "node:assert"
 
 import {fetchInput} from "../lib.ts"
 
-const input = await fetchInput(import.meta)
+const input = await fetchInput(2022, 4)
 
 function parseRange(r: string) {
   const [a, b, c, d] = r.split(/[-,]/)

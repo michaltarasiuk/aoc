@@ -2,7 +2,7 @@ import assert from "node:assert"
 
 import {chunkEvery, fetchInput} from "../lib.ts"
 
-const input = await fetchInput(import.meta)
+const input = await fetchInput(2022, 3)
 
 function splitRucksack(rucksack: string) {
   return [rucksack.slice(0, rucksack.length / 2), rucksack.slice(rucksack.length / 2)] as const

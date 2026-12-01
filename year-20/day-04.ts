@@ -2,7 +2,7 @@ import assert from "node:assert"
 
 import {fetchInput, isKeyof} from "../lib.ts"
 
-const input = await fetchInput(import.meta)
+const input = await fetchInput(2020, 4)
 
 const PASSPORT_KEYS = {
   byr: /^(19[2-9]\d|200[0-2])$/,

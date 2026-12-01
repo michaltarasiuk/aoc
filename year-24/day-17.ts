@@ -2,7 +2,7 @@ import assert from "node:assert"
 
 import {chunkEvery, fetchInput, isKeyof, raise} from "../lib.ts"
 
-const input = await fetchInput(import.meta)
+const input = await fetchInput(2024, 17)
 
 function calcComboValue(operand: number, registers: {a: number; b: number; c: number}) {
   if (operand <= 3) {

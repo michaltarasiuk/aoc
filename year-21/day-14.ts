@@ -2,7 +2,7 @@ import assert from "node:assert"
 
 import {fetchInput, frequencies, isDefined, raise} from "../lib.ts"
 
-const input = await fetchInput(import.meta)
+const input = await fetchInput(2021, 14)
 
 const STEPS_COUNT = 10
 

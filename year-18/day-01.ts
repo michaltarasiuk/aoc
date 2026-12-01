@@ -2,7 +2,7 @@ import assert from "node:assert"
 
 import {fetchInput} from "../lib.ts"
 
-const input = await fetchInput(import.meta)
+const input = await fetchInput(2018, 1)
 
 const changes = input.split("\n").map(Number)
 const resultFreq = changes.reduce((a, b) => a + b)

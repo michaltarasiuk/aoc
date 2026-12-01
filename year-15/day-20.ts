@@ -2,7 +2,7 @@ import assert from "node:assert"
 
 import {divisors, fetchInput} from "../lib.ts"
 
-const input = await fetchInput(import.meta)
+const input = await fetchInput(2015, 20)
 
 const PRESENTS_PER_HOUSE = 10
 

@@ -2,7 +2,7 @@ import assert from "node:assert"
 
 import {fetchInput, raise} from "../lib.ts"
 
-const input = await fetchInput(import.meta)
+const input = await fetchInput(2017, 16)
 
 const PROGRAMS = "abcdefghijklmnop"
 const DANCE_COUNT = 1_000_000_000

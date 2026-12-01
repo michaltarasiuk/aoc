@@ -2,7 +2,7 @@ import assert from "node:assert"
 
 import {fetchInput, transpose} from "../lib.ts"
 
-const input = await fetchInput(import.meta)
+const input = await fetchInput(2025, 6)
 
 function calcGrandTotal(cols: string[][]) {
   return cols

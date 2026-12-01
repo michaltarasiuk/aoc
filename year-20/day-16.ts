@@ -2,7 +2,7 @@ import assert from "node:assert"
 
 import {fetchInput, raise} from "../lib.ts"
 
-const input = await fetchInput(import.meta)
+const input = await fetchInput(2020, 16)
 
 function parseRule(rule: string) {
   const ruleRe = /^(.+): (\d+)-(\d+) or (\d+)-(\d+)$/

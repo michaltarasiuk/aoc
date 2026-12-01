@@ -2,7 +2,7 @@ import assert from "node:assert"
 
 import {fetchInput} from "../lib.ts"
 
-const input = await fetchInput(import.meta)
+const input = await fetchInput(2018, 6)
 
 const MAX_TOTAL_DISTANCE_SUM = 10_000
 

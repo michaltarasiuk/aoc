@@ -2,7 +2,7 @@ import assert from "node:assert"
 
 import {fetchInput, frequencies} from "../lib.ts"
 
-const input = await fetchInput(import.meta)
+const input = await fetchInput(2018, 2)
 
 function mapBoxIdToIndexedChars(boxId: string) {
   return Array.from(boxId, (char, i) => char + `[${i}]`)

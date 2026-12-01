@@ -2,7 +2,7 @@ import assert from "node:assert"
 
 import {fetchInput, isDefined, isKeyof} from "../lib.ts"
 
-const input = await fetchInput(import.meta)
+const input = await fetchInput(2021, 10)
 
 const SYNTAX_ERROR_POINTS = {
   ")": 3,

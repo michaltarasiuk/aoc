@@ -2,7 +2,7 @@ import assert from "node:assert"
 
 import {fetchInput} from "../lib.ts"
 
-const input = await fetchInput(import.meta)
+const input = await fetchInput(2019, 2)
 
 function runProgram([...ints]: number[], noun: number, verb: number) {
   ints[1] = noun

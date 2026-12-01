@@ -2,7 +2,7 @@ import assert from "node:assert"
 
 import {fetchInput, raise} from "../lib.ts"
 
-const input = await fetchInput(import.meta)
+const input = await fetchInput(2015, 25)
 
 const INITIAL_CODE = 20_151_125
 const MULTIPLIER = 252_533

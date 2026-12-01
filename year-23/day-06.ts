@@ -2,7 +2,7 @@ import assert from "node:assert"
 
 import {fetchInput} from "../lib.ts"
 
-const input = await fetchInput(import.meta)
+const input = await fetchInput(2023, 6)
 
 function countWaysOfBeatRecord(time: number, record: number) {
   let count = 0

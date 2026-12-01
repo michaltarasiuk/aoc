@@ -2,7 +2,7 @@ import assert from "node:assert"
 
 import {fetchInput} from "../lib.ts"
 
-const input = await fetchInput(import.meta)
+const input = await fetchInput(2021, 1)
 
 function countIncreases(measurements: number[], windowSize: number) {
   return measurements.reduce((acc, depth, i) => {

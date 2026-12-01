@@ -2,7 +2,7 @@ import assert from "node:assert"
 
 import {fetchInput} from "../lib.ts"
 
-const input = await fetchInput(import.meta)
+const input = await fetchInput(2023, 9)
 
 function extrapolate(...ns: number[]): number[] {
   const diffs = ns.slice(0, -1).map((n, i) => ns.at(i + 1)! - n)

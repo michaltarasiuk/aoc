@@ -2,7 +2,7 @@ import assert from "node:assert"
 
 import {fetchInput, isKeyof} from "../lib.ts"
 
-const input = await fetchInput(import.meta)
+const input = await fetchInput(2016, 12)
 
 function execute(
   {...registers}: Record<"a" | "b" | "c" | "d", number>,

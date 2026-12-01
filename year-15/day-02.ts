@@ -2,7 +2,7 @@ import assert from "node:assert"
 
 import {fetchInput} from "../lib.ts"
 
-const input = await fetchInput(import.meta)
+const input = await fetchInput(2015, 2)
 
 function calcPaper(l: number, w: number, h: number) {
   const [lw, wh, hl] = [l * w, w * h, h * l]

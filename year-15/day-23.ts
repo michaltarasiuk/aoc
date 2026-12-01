@@ -2,7 +2,7 @@ import assert from "node:assert"
 
 import {fetchInput, isKeyof, raise} from "../lib.ts"
 
-const input = await fetchInput(import.meta)
+const input = await fetchInput(2015, 23)
 
 function execute({...registers}: {a: number; b: number}, ...instructions: string[][]) {
   let i = 0
