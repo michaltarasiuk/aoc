@@ -1,6 +1,6 @@
 import assert from "node:assert"
 
-import {fetchInput, isDefined} from "../lib.ts"
+import {fetchInput} from "../lib.ts"
 
 const TREE = "#"
 
