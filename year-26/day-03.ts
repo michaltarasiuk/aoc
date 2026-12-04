@@ -37,19 +37,19 @@ for (const y of grid.keys()) {
   for (const x of grid[y].keys()) {
     if (grid[y][x] !== TREE) continue;
 
-    const base = square({x, y});
-    function anyOutside(shape = base) {
-      return shape.points().some(({x, y}) => !grid[y]?.[x]);
+    const s = square({x, y});
+    function anyOutside() {
+      return s.points().some(({x, y}) => !grid[y]?.[x]);
     }
-    function allTrees(shape = base) {
-      return shape.points().every(({x, y}) => grid[y][x] === TREE);
+    function allTrees() {
+      return s.points().every(({x, y}) => grid[y][x] === TREE);
     }
 
     while (true) {
       if (anyOutside()) break;
       if (allTrees()) squareCount++;
 
-      base.expand();
+      s.expand();
     }
   }
 }
