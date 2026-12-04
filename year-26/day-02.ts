@@ -2,18 +2,18 @@ import assert from "node:assert"
 
 import {fetchInput} from "../lib.ts"
 
-const COLORS = "roygbv"
+const WAYPOINTS = "roygbv"
 
 const [...program] = await fetchInput(2026, 2)
 
 function travel(program: string[]) {
   let position = 0
   let distance = 0
-  for (const color of program) {
+  for (const instruction of program) {
     do {
-      position = (position + 1) % COLORS.length
+      position = (position + 1) % WAYPOINTS.length
       distance++
-    } while (COLORS[position] !== color)
+    } while (WAYPOINTS[position] !== instruction)
   }
   return distance
 }
