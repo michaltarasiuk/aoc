@@ -4,7 +4,7 @@ import {fetchInput} from "../lib.ts"
 
 const input = await fetchInput(2026, 1)
 
-const byFrequency = Map.groupBy(input.split("\n").map(Number), n => n)
+const byFrequency = Map.groupBy(input.split("\n"), l => Number(l))
   .entries()
   .toArray()
   .sort(([, x], [, y]) => y.length - x.length)
