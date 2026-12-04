@@ -11,7 +11,7 @@ const byFrequency = Map.groupBy(input.split("\n").map(Number), n => n)
   .map(([n]) => n)
 
 const [a, b, c] = byFrequency
-const [d, e, f] = byFrequency.toReversed()
+const [d, e, f] = byFrequency.slice(-3)
 
 assert.strictEqual(a * b * c, 51261734, "Part 1 failed")
 assert.strictEqual(d * e * f, 317759715, "Part 2 failed")
