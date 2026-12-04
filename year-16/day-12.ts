@@ -1,43 +1,43 @@
-import assert from "node:assert"
+import assert from "node:assert";
 
-import {fetchInput, isKeyof} from "../lib.ts"
+import {fetchInput, isKeyof} from "../lib.ts";
 
-const input = await fetchInput(2016, 12)
+const input = await fetchInput(2016, 12);
 
 function execute(
   {...registers}: Record<"a" | "b" | "c" | "d", number>,
   ...instructions: string[][]
 ) {
-  let i = 0
+  let i = 0;
   while (i < instructions.length) {
-    const [op, x, y] = instructions[i]
+    const [op, x, y] = instructions[i];
     switch (op) {
       case "cpy":
-        assert(isKeyof(registers, y))
-        registers[y] = isKeyof(registers, x) ? registers[x] : Number(x)
-        break
+        assert(isKeyof(registers, y));
+        registers[y] = isKeyof(registers, x) ? registers[x] : Number(x);
+        break;
       case "inc":
-        assert(isKeyof(registers, x))
-        registers[x]++
-        break
+        assert(isKeyof(registers, x));
+        registers[x]++;
+        break;
       case "dec":
-        assert(isKeyof(registers, x))
-        registers[x]--
-        break
+        assert(isKeyof(registers, x));
+        registers[x]--;
+        break;
       case "jnz":
         if ((isKeyof(registers, x) ? registers[x] : Number(x)) !== 0) {
-          i += Number(y) - 1
+          i += Number(y) - 1;
         }
     }
-    i++
+    i++;
   }
-  return registers
+  return registers;
 }
 
-const instructions = input.split("\n").map(l => l.split(/\s/))
+const instructions = input.split("\n").map(l => l.split(/\s/));
 
-const registersPart1 = execute({a: 0, b: 0, c: 0, d: 0}, ...instructions)
-const registersPart2 = execute({a: 0, b: 0, c: 1, d: 0}, ...instructions)
+const registersPart1 = execute({a: 0, b: 0, c: 0, d: 0}, ...instructions);
+const registersPart2 = execute({a: 0, b: 0, c: 1, d: 0}, ...instructions);
 
-assert.strictEqual(registersPart1.a, 317993, "Part 1 failed")
-assert.strictEqual(registersPart2.a, 9227647, "Part 2 failed")
+assert.strictEqual(registersPart1.a, 317993, "Part 1 failed");
+assert.strictEqual(registersPart2.a, 9227647, "Part 2 failed");

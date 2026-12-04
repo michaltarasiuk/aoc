@@ -1,27 +1,27 @@
-import assert from "node:assert"
+import assert from "node:assert";
 
-import {fetchInput} from "../lib.ts"
+import {fetchInput} from "../lib.ts";
 
-const input = await fetchInput(2019, 4)
+const input = await fetchInput(2019, 4);
 
-const [start, end] = input.split("-").map(Number)
+const [start, end] = input.split("-").map(Number);
 
-let part1PasswordsCount = 0
-let part2PasswordsCount = 0
+let part1PasswordsCount = 0;
+let part2PasswordsCount = 0;
 for (let i = start; i <= end; i++) {
-  const s = String(i)
+  const s = String(i);
   if (!(s === [...s].sort().join(""))) {
-    continue
+    continue;
   }
-  const groups = s.match(/(\d)\1+/g)
+  const groups = s.match(/(\d)\1+/g);
   if (groups === null) {
-    continue
+    continue;
   }
-  part1PasswordsCount++
+  part1PasswordsCount++;
   if (groups.some(g => g.length === 2)) {
-    part2PasswordsCount++
+    part2PasswordsCount++;
   }
 }
 
-assert.strictEqual(part1PasswordsCount, 1686, "Part 1 failed")
-assert.strictEqual(part2PasswordsCount, 1145, "Part 2 failed")
+assert.strictEqual(part1PasswordsCount, 1686, "Part 1 failed");
+assert.strictEqual(part2PasswordsCount, 1145, "Part 2 failed");

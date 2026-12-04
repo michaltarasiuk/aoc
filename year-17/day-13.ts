@@ -1,33 +1,33 @@
-import assert from "node:assert"
+import assert from "node:assert";
 
-import {fetchInput, raise} from "../lib.ts"
+import {fetchInput, raise} from "../lib.ts";
 
-const input = await fetchInput(2017, 13)
+const input = await fetchInput(2017, 13);
 
 function isCaught({depth, range}: {depth: number; range: number}, delay = 0) {
-  return (depth + delay) % (2 * range - 2) === 0
+  return (depth + delay) % (2 * range - 2) === 0;
 }
 
-const layerRe = /^(\d+): (\d+)$/
+const layerRe = /^(\d+): (\d+)$/;
 const firewallLayers = input.split("\n").map(l => {
-  const [, depth, range] = l.match(layerRe) ?? raise("Invalid layer")
+  const [, depth, range] = l.match(layerRe) ?? raise("Invalid layer");
   return {
     depth: Number(depth),
     range: Number(range),
-  }
-})
+  };
+});
 
 const severity = firewallLayers.reduce((acc, layer) => {
   if (isCaught(layer)) {
-    acc += layer.depth * layer.range
+    acc += layer.depth * layer.range;
   }
-  return acc
-}, 0)
+  return acc;
+}, 0);
 
-let delay = 0
+let delay = 0;
 while (firewallLayers.some(l => isCaught(l, delay))) {
-  delay++
+  delay++;
 }
 
-assert.strictEqual(severity, 3184, "Part 1 failed")
-assert.strictEqual(delay, 3878062, "Part 2 failed")
+assert.strictEqual(severity, 3184, "Part 1 failed");
+assert.strictEqual(delay, 3878062, "Part 2 failed");

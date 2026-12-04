@@ -1,30 +1,30 @@
-import assert from "node:assert"
+import assert from "node:assert";
 
-import {chunkEvery, fetchInput} from "../lib.ts"
+import {chunkEvery, fetchInput} from "../lib.ts";
 
-const input = await fetchInput(2016, 3)
+const input = await fetchInput(2016, 3);
 
-const TRIANGLE_SIDES = 3
+const TRIANGLE_SIDES = 3;
 
 function parseTriangle(t: string) {
-  const triangle = Array.from(t.matchAll(/\d+/g), Number)
-  assert(triangle.length === TRIANGLE_SIDES)
-  return triangle
+  const triangle = Array.from(t.matchAll(/\d+/g), Number);
+  assert(triangle.length === TRIANGLE_SIDES);
+  return triangle;
 }
 
 function isValidTriangle([a, b, c]: number[]) {
-  return a + b > c && a + c > b && b + c > a
+  return a + b > c && a + c > b && b + c > a;
 }
 
-const trianglesByRows = input.split("\n").map(parseTriangle)
+const trianglesByRows = input.split("\n").map(parseTriangle);
 
-const cols: number[][] = []
+const cols: number[][] = [];
 for (const triangle of trianglesByRows) {
   for (const [k, v] of triangle.entries()) {
-    ;(cols[k] ??= []).push(v)
+    (cols[k] ??= []).push(v);
   }
 }
-const trianglesByCols = chunkEvery(cols.flat(), TRIANGLE_SIDES)
+const trianglesByCols = chunkEvery(cols.flat(), TRIANGLE_SIDES);
 
-assert.strictEqual(trianglesByRows.filter(isValidTriangle).length, 993, "Part 1 failed")
-assert.strictEqual(trianglesByCols.filter(isValidTriangle).length, 1849, "Part 2 failed")
+assert.strictEqual(trianglesByRows.filter(isValidTriangle).length, 993, "Part 1 failed");
+assert.strictEqual(trianglesByCols.filter(isValidTriangle).length, 1849, "Part 2 failed");

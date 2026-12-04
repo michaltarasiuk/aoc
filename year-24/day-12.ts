@@ -1,15 +1,15 @@
-import assert from "node:assert"
+import assert from "node:assert";
 
-import {fetchInput} from "../lib.ts"
+import {fetchInput} from "../lib.ts";
 
-const input = await fetchInput(2024, 12)
+const input = await fetchInput(2024, 12);
 
 const DIRECTIONS = [
   [0, -1],
   [1, 0],
   [0, 1],
   [-1, 0],
-]
+];
 
 function* exploreRegion(
   grid: string[][],
@@ -18,36 +18,36 @@ function* exploreRegion(
   y: number,
   seen = new Set<string>(),
 ): Generator<[string, number]> {
-  seen.add(`${x},${y}`)
-  let perimeter = 0
+  seen.add(`${x},${y}`);
+  let perimeter = 0;
   for (const [dx, dy] of DIRECTIONS) {
-    const i = x + dx
-    const j = y + dy
+    const i = x + dx;
+    const j = y + dy;
     if (!seen.has(`${i},${j}`)) {
       if (grid[j]?.[i] === plantType) {
-        yield* exploreRegion(grid, plantType, i, j, seen)
+        yield* exploreRegion(grid, plantType, i, j, seen);
       } else {
-        perimeter++
+        perimeter++;
       }
     }
   }
-  yield [`${x},${y}`, perimeter]
+  yield [`${x},${y}`, perimeter];
 }
 
-const grid = input.split("\n").map(l => [...l])
+const grid = input.split("\n").map(l => [...l]);
 
-const visited = new Set<string>()
-let totalCost = 0
+const visited = new Set<string>();
+let totalCost = 0;
 for (const [y, r] of grid.entries()) {
   for (const [x, plantType] of r.entries()) {
     if (visited.has(`${x},${y}`)) {
-      continue
+      continue;
     }
-    const region = [...exploreRegion(grid, plantType, x, y)]
-    const regionPerimeter = region.reduce((acc, [, perimeter]) => acc + perimeter, 0)
-    totalCost += region.length * regionPerimeter
-    region.forEach(([coord]) => visited.add(coord))
+    const region = [...exploreRegion(grid, plantType, x, y)];
+    const regionPerimeter = region.reduce((acc, [, perimeter]) => acc + perimeter, 0);
+    totalCost += region.length * regionPerimeter;
+    region.forEach(([coord]) => visited.add(coord));
   }
 }
 
-assert.strictEqual(totalCost, 1546338, "Part 1 failed")
+assert.strictEqual(totalCost, 1546338, "Part 1 failed");

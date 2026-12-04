@@ -1,21 +1,21 @@
-import assert from "node:assert"
+import assert from "node:assert";
 
-import {fetchInput} from "../lib.ts"
+import {fetchInput} from "../lib.ts";
 
-const input = await fetchInput(2017, 4)
+const input = await fetchInput(2017, 4);
 
 function hasUniqueWords(words: string[]) {
-  return words.length === new Set(words).size
+  return words.length === new Set(words).size;
 }
 
 function hasUniqueAnagrams(words: string[]) {
-  return words.length === new Set(words.map(w => [...w].sort().join(""))).size
+  return words.length === new Set(words.map(w => [...w].sort().join(""))).size;
 }
 
-const passphrases = input.split("\n").map(l => l.split(/\s+/))
+const passphrases = input.split("\n").map(l => l.split(/\s+/));
 
-const part1 = passphrases.filter(hasUniqueWords)
-const part2 = passphrases.filter(hasUniqueAnagrams)
+const part1 = passphrases.filter(hasUniqueWords);
+const part2 = passphrases.filter(hasUniqueAnagrams);
 
-assert.strictEqual(part1.length, 455, "Part 1 failed")
-assert.strictEqual(part2.length, 186, "Part 2 failed")
+assert.strictEqual(part1.length, 455, "Part 1 failed");
+assert.strictEqual(part2.length, 186, "Part 2 failed");

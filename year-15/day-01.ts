@@ -1,15 +1,15 @@
-import assert from "node:assert"
+import assert from "node:assert";
 
-import {fetchInput} from "../lib.ts"
+import {fetchInput} from "../lib.ts";
 
-const input = await fetchInput(2015, 1)
+const input = await fetchInput(2015, 1);
 
-let floor = 0
-let basementEntryIdx: number | undefined
+let floor = 0;
+let basementEntryIdx: number | undefined;
 for (const [i, char] of Object.entries(input)) {
-  floor += char === "(" ? 1 : -1
-  if (floor === -1) basementEntryIdx ??= Number(i) + 1
+  floor += char === "(" ? 1 : -1;
+  if (floor === -1) basementEntryIdx ??= Number(i) + 1;
 }
 
-assert.strictEqual(floor, 280, "Part 1 failed")
-assert.strictEqual(basementEntryIdx, 1797, "Part 2 failed")
+assert.strictEqual(floor, 280, "Part 1 failed");
+assert.strictEqual(basementEntryIdx, 1797, "Part 2 failed");

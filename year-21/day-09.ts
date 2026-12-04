@@ -1,29 +1,29 @@
-import assert from "node:assert"
+import assert from "node:assert";
 
-import {fetchInput} from "../lib.ts"
+import {fetchInput} from "../lib.ts";
 
-const input = await fetchInput(2021, 9)
+const input = await fetchInput(2021, 9);
 
 const DIRECTIONS = [
   [0, -1],
   [1, 0],
   [0, 1],
   [-1, 0],
-]
+];
 
 function isLowPoint(heightMap: number[][], x: number, y: number) {
-  return !DIRECTIONS.some(([i, j]) => heightMap[y][x] >= heightMap[y + j]?.[x + i])
+  return !DIRECTIONS.some(([i, j]) => heightMap[y][x] >= heightMap[y + j]?.[x + i]);
 }
 
-const heightMap = input.split("\n").map(l => [...l].map(Number))
+const heightMap = input.split("\n").map(l => [...l].map(Number));
 
-let riskLevel = 0
+let riskLevel = 0;
 for (const y of heightMap.keys()) {
   for (const x of heightMap[y].keys()) {
     if (isLowPoint(heightMap, x, y)) {
-      riskLevel += heightMap[y][x] + 1
+      riskLevel += heightMap[y][x] + 1;
     }
   }
 }
 
-assert.strictEqual(riskLevel, 480, "Part 1 failed")
+assert.strictEqual(riskLevel, 480, "Part 1 failed");

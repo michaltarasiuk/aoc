@@ -1,56 +1,56 @@
-import assert from "node:assert"
+import assert from "node:assert";
 
-import {fetchInput} from "../lib.ts"
+import {fetchInput} from "../lib.ts";
 
-const input = await fetchInput(2024, 8)
+const input = await fetchInput(2024, 8);
 
-type AntennaPositions = Record<string, [x: number, y: number][]>
+type AntennaPositions = Record<string, [x: number, y: number][]>;
 
 function* createAntennaPairs(antennas: AntennaPositions) {
   for (const positions of Object.values(antennas)) {
     for (const [x1, y1] of positions) {
       for (const [x2, y2] of positions) {
         if (x1 === x2 && y1 === y2) {
-          continue
+          continue;
         }
-        yield [x1, y1, x2, y2]
+        yield [x1, y1, x2, y2];
       }
     }
   }
 }
 
-const grid = input.split("\n").map(l => [...l])
+const grid = input.split("\n").map(l => [...l]);
 
 const antennaPositions = grid.keys().reduce<AntennaPositions>((acc, y) => {
   grid[y].forEach((f, x) => {
     if (/\w/.test(f)) {
-      acc[f] ??= []
-      acc[f].push([x, y])
+      acc[f] ??= [];
+      acc[f].push([x, y]);
     }
-  })
-  return acc
-}, {})
+  });
+  return acc;
+}, {});
 
-const antinodes = new Set<string>()
+const antinodes = new Set<string>();
 for (const [x1, y1, x2, y2] of createAntennaPairs(antennaPositions)) {
-  const i = x1 + (x1 - x2)
-  const j = y1 + (y1 - y2)
+  const i = x1 + (x1 - x2);
+  const j = y1 + (y1 - y2);
   if (grid[j]?.[i]) {
-    antinodes.add(`${i},${j}`)
+    antinodes.add(`${i},${j}`);
   }
 }
 
-const antinodes2 = new Set<string>()
+const antinodes2 = new Set<string>();
 for (const [x1, y1, x2, y2] of createAntennaPairs(antennaPositions)) {
-  antinodes2.add(`${x1},${y1}`)
-  let i = x1 + (x1 - x2)
-  let j = y1 + (y1 - y2)
+  antinodes2.add(`${x1},${y1}`);
+  let i = x1 + (x1 - x2);
+  let j = y1 + (y1 - y2);
   while (grid[j]?.[i]) {
-    antinodes2.add(`${i},${j}`)
-    i += x1 - x2
-    j += y1 - y2
+    antinodes2.add(`${i},${j}`);
+    i += x1 - x2;
+    j += y1 - y2;
   }
 }
 
-assert.strictEqual(antinodes.size, 381, "Part 1 failed")
-assert.strictEqual(antinodes2.size, 1184, "Part 2 failed")
+assert.strictEqual(antinodes.size, 381, "Part 1 failed");
+assert.strictEqual(antinodes2.size, 1184, "Part 2 failed");

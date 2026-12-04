@@ -1,49 +1,49 @@
-import assert from "node:assert"
+import assert from "node:assert";
 
-import {fetchInput, isDefined, isKeyof} from "../lib.ts"
+import {fetchInput, isDefined, isKeyof} from "../lib.ts";
 
-const input = await fetchInput(2021, 10)
+const input = await fetchInput(2021, 10);
 
 const SYNTAX_ERROR_POINTS = {
   ")": 3,
   "]": 57,
   "}": 1197,
   ">": 25137,
-}
+};
 const AUTOCOMPLETE_POINTS = {
   "(": 1,
   "[": 2,
   "{": 3,
   "<": 4,
-}
+};
 
 function analyzeLineSyntax(l: string) {
-  const stack: string[] = []
+  const stack: string[] = [];
   for (const char of l) {
     switch (char) {
       case "(":
       case "[":
       case "{":
       case "<": {
-        stack.push(char)
-        break
+        stack.push(char);
+        break;
       }
       case ")":
       case "]":
       case "}":
       case ">": {
-        const last = stack.pop()
+        const last = stack.pop();
         if (!isDefined(last) || !isMatchingPair(last, char)) {
           return {
             status: "SYNTAX_ERROR",
             score: SYNTAX_ERROR_POINTS[char],
-          } as const
+          } as const;
         }
-        break
+        break;
       }
     }
   }
-  return {status: "INCOMPLETE", stack} as const
+  return {status: "INCOMPLETE", stack} as const;
 }
 function isMatchingPair(open: string, close: string) {
   return (
@@ -51,26 +51,26 @@ function isMatchingPair(open: string, close: string) {
     (open === "[" && close === "]") ||
     (open === "{" && close === "}") ||
     (open === "<" && close === ">")
-  )
+  );
 }
 
 function calcAutocompleteScore(stack: string[]) {
   return stack.toReversed().reduce((acc, char) => {
-    assert(isKeyof(AUTOCOMPLETE_POINTS, char))
-    return 5 * acc + AUTOCOMPLETE_POINTS[char]
-  }, 0)
+    assert(isKeyof(AUTOCOMPLETE_POINTS, char));
+    return 5 * acc + AUTOCOMPLETE_POINTS[char];
+  }, 0);
 }
 
-const parsedLines = input.split("\n").map(analyzeLineSyntax)
+const parsedLines = input.split("\n").map(analyzeLineSyntax);
 
 const totalSyntaxErrorScore = parsedLines
   .flatMap(l => (l.status === "SYNTAX_ERROR" ? [l.score] : []))
-  .reduce((acc, score) => acc + score, 0)
+  .reduce((acc, score) => acc + score, 0);
 
 const scores = parsedLines
   .flatMap(l => (l.status === "INCOMPLETE" ? [calcAutocompleteScore(l.stack)] : []))
-  .sort((a, b) => a - b)
-const middleScore = scores.at(Math.floor(scores.length / 2))
+  .sort((a, b) => a - b);
+const middleScore = scores.at(Math.floor(scores.length / 2));
 
-assert.strictEqual(totalSyntaxErrorScore, 323613, "Part 1 failed")
-assert.strictEqual(middleScore, 3103006161, "Part 2 failed")
+assert.strictEqual(totalSyntaxErrorScore, 323613, "Part 1 failed");
+assert.strictEqual(middleScore, 3103006161, "Part 2 failed");

@@ -1,21 +1,21 @@
-import assert from "node:assert"
+import assert from "node:assert";
 
-import {fetchInput} from "../lib.ts"
+import {fetchInput} from "../lib.ts";
 
-const input = await fetchInput(2023, 15)
+const input = await fetchInput(2023, 15);
 
-const MULTIPLIER = 17
-const MODULO = 256
+const MULTIPLIER = 17;
+const MODULO = 256;
 
-let hashSum = 0
+let hashSum = 0;
 for (const step of input.split(",")) {
-  let charSum = 0
+  let charSum = 0;
   for (const char of step) {
-    charSum += char.charCodeAt(0)
-    charSum *= MULTIPLIER
-    charSum %= MODULO
+    charSum += char.charCodeAt(0);
+    charSum *= MULTIPLIER;
+    charSum %= MODULO;
   }
-  hashSum += charSum
+  hashSum += charSum;
 }
 
-assert.strictEqual(hashSum, 505459, "Part 1 failed")
+assert.strictEqual(hashSum, 505459, "Part 1 failed");

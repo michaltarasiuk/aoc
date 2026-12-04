@@ -1,36 +1,36 @@
-import assert from "node:assert"
+import assert from "node:assert";
 
-import {fetchInput} from "../lib.ts"
+import {fetchInput} from "../lib.ts";
 
-const input = await fetchInput(2024, 6)
+const input = await fetchInput(2024, 6);
 
-const GUARD_START = "^"
-const OBSTACLE = "#"
+const GUARD_START = "^";
+const OBSTACLE = "#";
 const DIRECTIONS = [
   [0, -1],
   [1, 0],
   [0, 1],
   [-1, 0],
-]
+];
 
-const grid = input.split("\n").map(l => [...l])
-const path: string[] = []
+const grid = input.split("\n").map(l => [...l]);
+const path: string[] = [];
 
-let dir = 0
-let y = grid.findIndex(l => l.includes(GUARD_START))
-let x = grid[y].indexOf(GUARD_START)
+let dir = 0;
+let y = grid.findIndex(l => l.includes(GUARD_START));
+let x = grid[y].indexOf(GUARD_START);
 while (true) {
-  path.push(`${x},${y}`)
-  const nextX = x + DIRECTIONS[dir][0]
-  const nextY = y + DIRECTIONS[dir][1]
-  const nextPosition = grid[nextY]?.[nextX]
+  path.push(`${x},${y}`);
+  const nextX = x + DIRECTIONS[dir][0];
+  const nextY = y + DIRECTIONS[dir][1];
+  const nextPosition = grid[nextY]?.[nextX];
   if (nextPosition === OBSTACLE) {
-    dir = (dir + 1) % DIRECTIONS.length
+    dir = (dir + 1) % DIRECTIONS.length;
   } else if (!nextPosition) {
-    break
+    break;
   } else {
-    ;[x, y] = [nextX, nextY]
+    [x, y] = [nextX, nextY];
   }
 }
 
-assert.strictEqual(new Set(path).size, 4973, "Part 1 failed")
+assert.strictEqual(new Set(path).size, 4973, "Part 1 failed");

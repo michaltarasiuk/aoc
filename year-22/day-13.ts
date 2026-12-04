@@ -1,27 +1,27 @@
-import assert from "node:assert"
+import assert from "node:assert";
 
-import {castArray, fetchInput, isDefined} from "../lib.ts"
+import {castArray, fetchInput, isDefined} from "../lib.ts";
 
-const input = await fetchInput(2022, 13)
+const input = await fetchInput(2022, 13);
 
-type Packet = (Packet | number)[]
+type Packet = (Packet | number)[];
 
 function parsePacketPair([a, b]: string[]): [Packet, Packet] {
-  return [eval(a), eval(b)]
+  return [eval(a), eval(b)];
 }
 
 function isValidPacketPair([a, b]: [Packet, Packet]): boolean | void {
   for (const i of (a.length > b.length ? a : b).keys()) {
     if (!isDefined(a[i]) || !isDefined(b[i])) {
-      return a.length < b.length
+      return a.length < b.length;
     } else if (Array.isArray(a[i]) || Array.isArray(b[i])) {
-      const isValid = isValidPacketPair([castArray(a[i]), castArray(b[i])])
+      const isValid = isValidPacketPair([castArray(a[i]), castArray(b[i])]);
       if (isDefined(isValid)) {
-        return isValid
+        return isValid;
       }
     } else if (typeof a[i] === "number" && typeof b[i] === "number") {
       if (a[i] !== b[i]) {
-        return a[i] < b[i]
+        return a[i] < b[i];
       }
     }
   }
@@ -33,9 +33,9 @@ const indicesSum = input
   .map(parsePacketPair)
   .reduce((acc, packetPair, i) => {
     if (isValidPacketPair(packetPair)) {
-      acc += i + 1
+      acc += i + 1;
     }
-    return acc
-  }, 0)
+    return acc;
+  }, 0);
 
-assert.strictEqual(indicesSum, 4734, "Part 1 failed")
+assert.strictEqual(indicesSum, 4734, "Part 1 failed");

@@ -1,28 +1,28 @@
-import assert from "node:assert"
+import assert from "node:assert";
 
-import {fetchInput} from "../lib.ts"
+import {fetchInput} from "../lib.ts";
 
-const input = await fetchInput(2025, 1)
+const input = await fetchInput(2025, 1);
 
 const rotations = input.split("\n").map(([direction, ...rest]) => ({
   direction,
   distance: Number(rest.join("")),
-}))
+}));
 
-let dial = 50
-let timesAtZero = 0
-let timesEndedAtZero = 0
+let dial = 50;
+let timesAtZero = 0;
+let timesEndedAtZero = 0;
 for (const {direction, distance} of rotations) {
   for (let i = 0; i < distance; i++) {
-    dial = (dial + (direction === "L" ? -1 : 1) + 100) % 100
+    dial = (dial + (direction === "L" ? -1 : 1) + 100) % 100;
     if (dial === 0) {
-      timesAtZero++
+      timesAtZero++;
     }
   }
   if (dial === 0) {
-    timesEndedAtZero++
+    timesEndedAtZero++;
   }
 }
 
-assert.strictEqual(timesEndedAtZero, 1102, "Part 1 failed")
-assert.strictEqual(timesAtZero, 6175, "Part 2 failed")
+assert.strictEqual(timesEndedAtZero, 1102, "Part 1 failed");
+assert.strictEqual(timesAtZero, 6175, "Part 2 failed");

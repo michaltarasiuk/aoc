@@ -1,34 +1,34 @@
-import assert from "node:assert"
+import assert from "node:assert";
 
-import {fetchInput} from "../lib.ts"
+import {fetchInput} from "../lib.ts";
 
-const input = await fetchInput(2020, 3)
+const input = await fetchInput(2020, 3);
 
-const TREE = "#"
+const TREE = "#";
 const SLOPES = [
   [1, 1],
   [3, 1],
   [5, 1],
   [7, 1],
   [1, 2],
-] satisfies [number, number][]
+] satisfies [number, number][];
 
 function countTrees(toboggan: string[], slope: (typeof SLOPES)[number]) {
-  let trees = 0
-  let [x, y] = [0, 0]
+  let trees = 0;
+  let [x, y] = [0, 0];
   while (y < toboggan.length - 1) {
-    ;[x, y] = [(x + slope[0]) % toboggan[0].length, y + slope[1]]
+    [x, y] = [(x + slope[0]) % toboggan[0].length, y + slope[1]];
     if (toboggan[y][x] === TREE) {
-      trees++
+      trees++;
     }
   }
-  return trees
+  return trees;
 }
 
-const toboggan = input.split("\n")
+const toboggan = input.split("\n");
 
-const treesForSlope = countTrees(toboggan, SLOPES[1])
-const multipliedTrees = SLOPES.reduce((acc, s) => acc * countTrees(toboggan, s), 1)
+const treesForSlope = countTrees(toboggan, SLOPES[1]);
+const multipliedTrees = SLOPES.reduce((acc, s) => acc * countTrees(toboggan, s), 1);
 
-assert.strictEqual(treesForSlope, 169, "Part 1 failed")
-assert.strictEqual(multipliedTrees, 7560370818, "Part 2 failed")
+assert.strictEqual(treesForSlope, 169, "Part 1 failed");
+assert.strictEqual(multipliedTrees, 7560370818, "Part 2 failed");

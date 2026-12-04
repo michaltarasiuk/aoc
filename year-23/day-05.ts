@@ -1,33 +1,33 @@
-import assert from "node:assert"
+import assert from "node:assert";
 
-import {fetchInput, isDefined} from "../lib.ts"
+import {fetchInput, isDefined} from "../lib.ts";
 
-const input = await fetchInput(2023, 5)
+const input = await fetchInput(2023, 5);
 
 function parseLine(l: string) {
-  return l.split(/\s+/).map(Number)
+  return l.split(/\s+/).map(Number);
 }
 
 function applyMaps(maps: number[][][], value: number) {
-  const [map, ...rest] = maps
+  const [map, ...rest] = maps;
   if (!isDefined(map)) {
-    return value
+    return value;
   }
   for (const [a, b, size] of map) {
     if (value >= b && value < b + size) {
-      const next = a + (value - a)
-      return applyMaps(rest, next)
+      const next = a + (value - a);
+      return applyMaps(rest, next);
     }
   }
-  return applyMaps(rest, value)
+  return applyMaps(rest, value);
 }
 
-const [seedLine, ...sections] = input.split("\n\n")
+const [seedLine, ...sections] = input.split("\n\n");
 
-const seeds = parseLine(seedLine.replace(/^seeds: /, ""))
+const seeds = parseLine(seedLine.replace(/^seeds: /, ""));
 
-const maps = sections.map(s => s.split("\n").slice(1)).map(lns => lns.map(parseLine))
+const maps = sections.map(s => s.split("\n").slice(1)).map(lns => lns.map(parseLine));
 
-const minLocation = Math.min(...seeds.map(s => applyMaps(maps, s)))
+const minLocation = Math.min(...seeds.map(s => applyMaps(maps, s)));
 
-assert.strictEqual(minLocation, 323142486, "Part 1 failed")
+assert.strictEqual(minLocation, 323142486, "Part 1 failed");

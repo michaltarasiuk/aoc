@@ -1,20 +1,20 @@
-import assert from "node:assert"
+import assert from "node:assert";
 
-import {fetchInput} from "../lib.ts"
+import {fetchInput} from "../lib.ts";
 
-const input = await fetchInput(2022, 4)
+const input = await fetchInput(2022, 4);
 
 function parseRange(r: string) {
-  const [a, b, c, d] = r.split(/[-,]/)
-  return [Number(a), Number(b), Number(c), Number(d)] as const
+  const [a, b, c, d] = r.split(/[-,]/);
+  return [Number(a), Number(b), Number(c), Number(d)] as const;
 }
 
-let fullyContainedPairsCount = 0
+let fullyContainedPairsCount = 0;
 for (const l of input.split("\n")) {
-  const [a, b, c, d] = parseRange(l)
+  const [a, b, c, d] = parseRange(l);
   if ((a <= c && b >= d) || (c <= a && d >= b)) {
-    fullyContainedPairsCount++
+    fullyContainedPairsCount++;
   }
 }
 
-assert.strictEqual(fullyContainedPairsCount, 532, "Part 1 failed")
+assert.strictEqual(fullyContainedPairsCount, 532, "Part 1 failed");

@@ -1,8 +1,8 @@
-import assert from "node:assert"
+import assert from "node:assert";
 
-import {fetchInput, isKeyof} from "../lib.ts"
+import {fetchInput, isKeyof} from "../lib.ts";
 
-const input = await fetchInput(2020, 4)
+const input = await fetchInput(2020, 4);
 
 const PASSPORT_KEYS = {
   byr: /^(19[2-9]\d|200[0-2])$/,
@@ -12,26 +12,26 @@ const PASSPORT_KEYS = {
   hcl: /^#[0-9a-f]{6}$/,
   ecl: /^(amb|blu|brn|gry|grn|hzl|oth)$/,
   pid: /^\d{9}$/,
-}
+};
 
 const passports = input.split("\n\n").map(p => {
-  const pairRe = /(\w+):(\S+)/g
+  const pairRe = /(\w+):(\S+)/g;
   return Object.fromEntries(
     p
       .split("\n")
       .join(" ")
       .matchAll(pairRe)
       .map(([, k, v]) => [k, v]),
-  )
-})
+  );
+});
 
 const validPassportsCount = passports.filter(p =>
   Object.keys(PASSPORT_KEYS).every(k => isKeyof(p, k)),
-).length
+).length;
 
 const validPassportsCount2 = passports.filter(p =>
   Object.entries(PASSPORT_KEYS).every(([k, re]) => isKeyof(p, k) && re.test(p[k])),
-).length
+).length;
 
-assert.strictEqual(validPassportsCount, 208, "Part 1 failed")
-assert.strictEqual(validPassportsCount2, 167, "Part 2 failed")
+assert.strictEqual(validPassportsCount, 208, "Part 1 failed");
+assert.strictEqual(validPassportsCount2, 167, "Part 2 failed");

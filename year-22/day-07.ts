@@ -1,68 +1,68 @@
-import assert from "node:assert"
+import assert from "node:assert";
 
-import {fetchInput, isDefined} from "../lib.ts"
+import {fetchInput, isDefined} from "../lib.ts";
 
-const input = await fetchInput(2022, 7)
+const input = await fetchInput(2022, 7);
 
-type Filesystem = Record<string, number>
-type Cmd = [cmd: string[], ...output: string[]]
+type Filesystem = Record<string, number>;
+type Cmd = [cmd: string[], ...output: string[]];
 
 function parseCmd(cmd: string) {
-  const m = cmd.match(/^\$ (\w+)(?:\s(.+))?$/)
-  return isDefined(m) ? [m[1], m[2]] : null
+  const m = cmd.match(/^\$ (\w+)(?:\s(.+))?$/);
+  return isDefined(m) ? [m[1], m[2]] : null;
 }
 function parseFile(file: string) {
-  const m = file.match(/^(\d+)\s.+/)
-  return isDefined(m) ? Number(m[1]) : null
+  const m = file.match(/^(\d+)\s.+/);
+  return isDefined(m) ? Number(m[1]) : null;
 }
 
 function cd(arg: string, cwd: string[]) {
   switch (arg) {
     case "/":
-      return []
+      return [];
     case "..":
-      assert(cwd.length > 0)
-      return cwd.slice(0, -1)
+      assert(cwd.length > 0);
+      return cwd.slice(0, -1);
     default:
-      return [...cwd, arg]
+      return [...cwd, arg];
   }
 }
 function updateFilesystem(filesystem: Filesystem, cwd: string[], dir: string[]) {
-  const dirSize = dir.reduce((acc, file) => acc + (parseFile(file) ?? 0), 0)
+  const dirSize = dir.reduce((acc, file) => acc + (parseFile(file) ?? 0), 0);
   for (const i of cwd.keys()) {
-    const dirName = cwd.slice(0, i + 1).join("/")
-    filesystem[dirName] = (filesystem[dirName] ?? 0) + dirSize
+    const dirName = cwd.slice(0, i + 1).join("/");
+    filesystem[dirName] = (filesystem[dirName] ?? 0) + dirSize;
   }
-  return filesystem
+  return filesystem;
 }
 
-const cmds: Cmd[] = []
+const cmds: Cmd[] = [];
 for (const l of input.split("\n")) {
-  const cmd = parseCmd(l)
+  const cmd = parseCmd(l);
   if (isDefined(cmd)) {
-    cmds.push([cmd])
+    cmds.push([cmd]);
   } else {
-    cmds.at(-1)?.push(l)
+    cmds.at(-1)?.push(l);
   }
 }
 
-let filesystem: Filesystem = {}
-let cwd: string[] = []
+let filesystem: Filesystem = {};
+let cwd: string[] = [];
 for (const [[cmd, arg], ...output] of cmds) {
   switch (cmd) {
     case "cd":
-      cwd = cd(arg, cwd)
-      break
+      cwd = cd(arg, cwd);
+      break;
     case "ls":
-      filesystem = updateFilesystem(filesystem, cwd, output)
-      break
+      filesystem = updateFilesystem(filesystem, cwd, output);
+      break;
     default:
-      throw new Error(`Invalid command: ${cmd}`)
+      throw new Error(`Invalid command: ${cmd}`);
   }
 }
 
 const totalSize = Object.values(filesystem)
   .filter(size => size <= 100_000)
-  .reduce((a, b) => a + b, 0)
+  .reduce((a, b) => a + b, 0);
 
-assert.strictEqual(totalSize, 1306611, "Part 1 failed")
+assert.strictEqual(totalSize, 1306611, "Part 1 failed");

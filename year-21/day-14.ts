@@ -1,45 +1,45 @@
-import assert from "node:assert"
+import assert from "node:assert";
 
-import {fetchInput, frequencies, isDefined, raise} from "../lib.ts"
+import {fetchInput, frequencies, isDefined, raise} from "../lib.ts";
 
-const input = await fetchInput(2021, 14)
+const input = await fetchInput(2021, 14);
 
-const STEPS_COUNT = 10
+const STEPS_COUNT = 10;
 
 function pairInsertion([...polymerElements]: string, rules: Map<string, string>) {
-  let polymer = ""
+  let polymer = "";
   for (const [i, a] of polymerElements.entries()) {
-    const b = polymerElements.at(i + 1)
+    const b = polymerElements.at(i + 1);
     if (!isDefined(b)) {
-      return polymer + a
+      return polymer + a;
     }
-    const pair = a + b
-    const insertion = rules.get(pair)
+    const pair = a + b;
+    const insertion = rules.get(pair);
     if (isDefined(insertion)) {
-      polymer += pair.replace(new RegExp(pair.replace(/(\w)/, "($1)")), `$1${insertion}`)
+      polymer += pair.replace(new RegExp(pair.replace(/(\w)/, "($1)")), `$1${insertion}`);
     } else {
-      polymer += pair
+      polymer += pair;
     }
   }
-  throw new Error("Invalid polymer")
+  throw new Error("Invalid polymer");
 }
 
-const [polymerTemplate, rules] = input.split("\n\n")
+const [polymerTemplate, rules] = input.split("\n\n");
 
-const ruleRe = /^(\w{2}) -> (\w)$/
+const ruleRe = /^(\w{2}) -> (\w)$/;
 const rulesMap = new Map(
   rules.split("\n").map(rule => {
-    const [, pair, insertion] = ruleRe.exec(rule) ?? raise("Invalid rule")
-    return [pair, insertion]
+    const [, pair, insertion] = ruleRe.exec(rule) ?? raise("Invalid rule");
+    return [pair, insertion];
   }),
-)
+);
 
-let polymer = polymerTemplate
+let polymer = polymerTemplate;
 for (let i = 0; i < STEPS_COUNT; i++) {
-  polymer = pairInsertion(polymer, rulesMap)
+  polymer = pairInsertion(polymer, rulesMap);
 }
 
-const frequency = [...frequencies(polymer)].map(([, count]) => count)
-const frequencyRange = Math.max(...frequency) - Math.min(...frequency)
+const frequency = [...frequencies(polymer)].map(([, count]) => count);
+const frequencyRange = Math.max(...frequency) - Math.min(...frequency);
 
-assert.strictEqual(frequencyRange, 2447, "Part 1 failed")
+assert.strictEqual(frequencyRange, 2447, "Part 1 failed");

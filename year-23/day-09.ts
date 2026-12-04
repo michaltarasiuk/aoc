@@ -1,24 +1,24 @@
-import assert from "node:assert"
+import assert from "node:assert";
 
-import {fetchInput} from "../lib.ts"
+import {fetchInput} from "../lib.ts";
 
-const input = await fetchInput(2023, 9)
+const input = await fetchInput(2023, 9);
 
 function extrapolate(...ns: number[]): number[] {
-  const diffs = ns.slice(0, -1).map((n, i) => ns.at(i + 1)! - n)
-  const last = ns.at(-1)!
+  const diffs = ns.slice(0, -1).map((n, i) => ns.at(i + 1)! - n);
+  const last = ns.at(-1)!;
 
   if (diffs.every(diff => diff === 0)) {
-    return [last]
+    return [last];
   }
-  return [last, ...extrapolate(...diffs)]
+  return [last, ...extrapolate(...diffs)];
 }
 
-let extrapolatedValuesSum = 0
+let extrapolatedValuesSum = 0;
 for (const l of input.split("\n")) {
   for (const v of extrapolate(...l.split(/\s/).map(Number))) {
-    extrapolatedValuesSum += v
+    extrapolatedValuesSum += v;
   }
 }
 
-assert.strictEqual(extrapolatedValuesSum, 1939607039, "Part 1 failed")
+assert.strictEqual(extrapolatedValuesSum, 1939607039, "Part 1 failed");

@@ -2,6 +2,5 @@
   "$schema": "./node_modules/oxfmt/configuration_schema.json",
   "arrowParens": "avoid",
   "bracketSpacing": false,
-  "semi": false,
   "sortImports": true
 }

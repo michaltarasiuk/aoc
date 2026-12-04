@@ -1,31 +1,31 @@
-import assert from "node:assert"
+import assert from "node:assert";
 
-import {fetchInput, raise} from "../lib.ts"
+import {fetchInput, raise} from "../lib.ts";
 
-const input = await fetchInput(2020, 16)
+const input = await fetchInput(2020, 16);
 
 function parseRule(rule: string) {
-  const ruleRe = /^(.+): (\d+)-(\d+) or (\d+)-(\d+)$/
-  const [, , a, b, c, d] = rule.match(ruleRe) ?? raise("Invalid rule")
+  const ruleRe = /^(.+): (\d+)-(\d+) or (\d+)-(\d+)$/;
+  const [, , a, b, c, d] = rule.match(ruleRe) ?? raise("Invalid rule");
 
   return [
     [Number(a), Number(b)],
     [Number(c), Number(d)],
-  ] satisfies [number, number][]
+  ] satisfies [number, number][];
 }
 
 function parseTicket(ticket: string) {
-  return ticket.split(",").map(Number)
+  return ticket.split(",").map(Number);
 }
 
-const [rules, , [, ...nearbyTickets]] = input.split("\n\n").map(p => p.split("\n"))
+const [rules, , [, ...nearbyTickets]] = input.split("\n\n").map(p => p.split("\n"));
 
-const ranges = rules.flatMap(parseRule)
+const ranges = rules.flatMap(parseRule);
 const errorRate = nearbyTickets.flatMap(parseTicket).reduce((acc, n) => {
   if (!ranges.some(([a, b]) => (n >= a && n <= b) || (n >= a && n <= b))) {
-    acc += n
+    acc += n;
   }
-  return acc
-}, 0)
+  return acc;
+}, 0);
 
-assert.strictEqual(errorRate, 24110, "Part 1 failed")
+assert.strictEqual(errorRate, 24110, "Part 1 failed");

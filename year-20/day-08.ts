@@ -1,37 +1,37 @@
-import assert from "node:assert"
+import assert from "node:assert";
 
-import {fetchInput} from "../lib.ts"
+import {fetchInput} from "../lib.ts";
 
-const input = await fetchInput(2020, 8)
+const input = await fetchInput(2020, 8);
 
 const instructions = input
   .split("\n")
   .map(l => l.split(/\s/))
-  .map(([operation, arg]) => ({operation, arg: Number(arg)}))
+  .map(([operation, arg]) => ({operation, arg: Number(arg)}));
 
-const executed = new Set<number>()
+const executed = new Set<number>();
 
-let acc = 0
-let pointer = 0
+let acc = 0;
+let pointer = 0;
 while (true) {
   if (executed.has(pointer)) {
-    break
+    break;
   } else {
-    executed.add(pointer)
+    executed.add(pointer);
   }
-  const {operation, arg} = instructions[pointer]
+  const {operation, arg} = instructions[pointer];
   switch (operation) {
     case "acc":
-      acc += arg
-      pointer++
-      break
+      acc += arg;
+      pointer++;
+      break;
     case "jmp":
-      pointer += arg
-      break
+      pointer += arg;
+      break;
     case "nop":
-      pointer++
-      break
+      pointer++;
+      break;
   }
 }
 
-assert.strictEqual(acc, 1782, "Part 1 failed")
+assert.strictEqual(acc, 1782, "Part 1 failed");

@@ -1,15 +1,15 @@
-import assert from "node:assert"
+import assert from "node:assert";
 
-import {fetchInput} from "../lib.ts"
+import {fetchInput} from "../lib.ts";
 
-const input = await fetchInput(2024, 10)
+const input = await fetchInput(2024, 10);
 
 const DIRECTIONS = [
   [0, -1],
   [1, 0],
   [0, 1],
   [-1, 0],
-]
+];
 
 function* findTrails(
   grid: number[][],
@@ -17,30 +17,30 @@ function* findTrails(
   {increment, max} = {increment: 1, max: 9},
 ): Generator<string> {
   for (const [dx, dy] of DIRECTIONS) {
-    const i = x + dx
-    const j = y + dy
+    const i = x + dx;
+    const j = y + dy;
     if (!grid[j]?.[i]) {
-      continue
+      continue;
     } else if (grid[y][x] === max - increment && grid[j][i] === max) {
-      yield `${i},${j}`
+      yield `${i},${j}`;
     } else if (grid[j][i] === grid[y][x] + increment) {
-      yield* findTrails(grid, {x: i, y: j})
+      yield* findTrails(grid, {x: i, y: j});
     }
   }
 }
 
-const grid = input.split("\n").map(l => [...l].map(Number))
+const grid = input.split("\n").map(l => [...l].map(Number));
 
-const trailheadScores: Record<string, Set<string>> = {}
-const trailheadRatings: Record<string, string[]> = {}
+const trailheadScores: Record<string, Set<string>> = {};
+const trailheadRatings: Record<string, string[]> = {};
 
 for (const [y, r] of grid.entries()) {
   for (const [x, h] of r.entries()) {
     if (h === 0) {
-      const trailhead = `${x},${y}`
+      const trailhead = `${x},${y}`;
       for (const trail of findTrails(grid, {x, y})) {
-        ;(trailheadScores[trailhead] ??= new Set()).add(trail)
-        ;(trailheadRatings[trailhead] ??= []).push(trail)
+        (trailheadScores[trailhead] ??= new Set()).add(trail);
+        (trailheadRatings[trailhead] ??= []).push(trail);
       }
     }
   }
@@ -48,11 +48,11 @@ for (const [y, r] of grid.entries()) {
 
 const totalScore = Object.values(trailheadScores)
   .map(s => s.size)
-  .reduce((a, b) => a + b)
+  .reduce((a, b) => a + b);
 
 const totalRating = Object.values(trailheadRatings)
   .map(r => r.length)
-  .reduce((a, b) => a + b)
+  .reduce((a, b) => a + b);
 
-assert.strictEqual(totalScore, 548, "Part 1 failed")
-assert.strictEqual(totalRating, 1252, "Part 2 failed")
+assert.strictEqual(totalScore, 548, "Part 1 failed");
+assert.strictEqual(totalRating, 1252, "Part 2 failed");

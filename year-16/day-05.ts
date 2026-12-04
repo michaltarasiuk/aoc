@@ -1,34 +1,34 @@
-import assert from "node:assert"
-import crypto from "node:crypto"
+import assert from "node:assert";
+import crypto from "node:crypto";
 
-import {fetchInput} from "../lib.ts"
+import {fetchInput} from "../lib.ts";
 
-const input = await fetchInput(2016, 5)
+const input = await fetchInput(2016, 5);
 
 function md5(data: crypto.BinaryLike) {
-  return crypto.createHash("md5").update(data).digest("hex")
+  return crypto.createHash("md5").update(data).digest("hex");
 }
 
-let password = ""
+let password = "";
 for (let i = 0; password.length < 8; i++) {
-  const hash = md5(input + i)
+  const hash = md5(input + i);
   if (/^0{5}/.test(hash)) {
-    password += hash[5]
+    password += hash[5];
   }
 }
 
-let password2 = "_".repeat(8)
+let password2 = "_".repeat(8);
 for (let i = 0; password2.includes("_"); i++) {
-  const hash = md5(input + i)
+  const hash = md5(input + i);
   if (!/^0{5}/.test(hash)) {
-    continue
+    continue;
   }
-  const pos = Number(hash[5])
+  const pos = Number(hash[5]);
   if (password2[pos] !== "_") {
-    continue
+    continue;
   }
-  password2 = [...password2].toSpliced(pos, 1, hash[6]).join("")
+  password2 = [...password2].toSpliced(pos, 1, hash[6]).join("");
 }
 
-assert.strictEqual(password, "f97c354d", "Part 1 failed")
-assert.strictEqual(password2, "863dde27", "Part 2 failed")
+assert.strictEqual(password, "f97c354d", "Part 1 failed");
+assert.strictEqual(password2, "863dde27", "Part 2 failed");

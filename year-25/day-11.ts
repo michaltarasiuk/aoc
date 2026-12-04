@@ -1,37 +1,37 @@
-import assert from "node:assert"
+import assert from "node:assert";
 
-import {fetchInput} from "../lib.ts"
+import {fetchInput} from "../lib.ts";
 
-const input = await fetchInput(2025, 11)
+const input = await fetchInput(2025, 11);
 
-const START = "you"
-const END = "out"
+const START = "you";
+const END = "out";
 
 const deviceConnections = Object.fromEntries(
   input.split("\n").map(l => {
-    const [device, ...outputs] = l.matchAll(/\w+/g).map(([m]) => m)
-    return [device, outputs]
+    const [device, ...outputs] = l.matchAll(/\w+/g).map(([m]) => m);
+    return [device, outputs];
   }),
-)
+);
 
-const visited = new Set([START])
-const queue = [[START]]
-let pathCount = 0
+const visited = new Set([START]);
+const queue = [[START]];
+let pathCount = 0;
 while (queue.length > 0) {
-  const path = queue.shift()!
-  const last = path.at(-1)!
+  const path = queue.shift()!;
+  const last = path.at(-1)!;
   for (const device of deviceConnections[last]) {
     if (device === END) {
-      pathCount++
-      continue
+      pathCount++;
+      continue;
     }
-    const newPath = [...path, device]
-    const pathKey = newPath.join()
+    const newPath = [...path, device];
+    const pathKey = newPath.join();
     if (!visited.has(pathKey)) {
-      visited.add(pathKey)
-      queue.push(newPath)
+      visited.add(pathKey);
+      queue.push(newPath);
     }
   }
 }
 
-assert.strictEqual(pathCount, 658, "Part 1 failed")
+assert.strictEqual(pathCount, 658, "Part 1 failed");

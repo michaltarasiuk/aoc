@@ -1,37 +1,37 @@
-import assert from "node:assert"
+import assert from "node:assert";
 
-import {fetchInput, raise} from "../lib.ts"
+import {fetchInput, raise} from "../lib.ts";
 
-const input = await fetchInput(2022, 2)
+const input = await fetchInput(2022, 2);
 
-const SHAPES_COUNT = 3
-const POINTS = {win: 6, draw: 3, lose: 0}
+const SHAPES_COUNT = 3;
+const POINTS = {win: 6, draw: 3, lose: 0};
 
 function getHandShape(char: string) {
-  return ("ABCXYZ".indexOf(char) % SHAPES_COUNT) + 1
+  return ("ABCXYZ".indexOf(char) % SHAPES_COUNT) + 1;
 }
 function parseRound(round: string) {
-  const roundRe = /^([ABC]) ([XYZ])$/
-  const [, them, me] = roundRe.exec(round) ?? raise("Invalid round")
+  const roundRe = /^([ABC]) ([XYZ])$/;
+  const [, them, me] = roundRe.exec(round) ?? raise("Invalid round");
 
-  return [getHandShape(them), getHandShape(me)] as const
+  return [getHandShape(them), getHandShape(me)] as const;
 }
 
 function roundOutcome(them: number, me: number) {
-  const diff = me - them
+  const diff = me - them;
   if (diff === 0) {
-    return POINTS.draw
+    return POINTS.draw;
   } else if (diff === 1 || diff === -2) {
-    return POINTS.win
+    return POINTS.win;
   } else if (diff === -1 || diff === 2) {
-    return POINTS.lose
+    return POINTS.lose;
   }
-  throw new Error("Invalid round outcome")
+  throw new Error("Invalid round outcome");
 }
 
 const score = input.split("\n").reduce((acc, l) => {
-  const [them, me] = parseRound(l)
-  return acc + roundOutcome(them, me) + me
-}, 0)
+  const [them, me] = parseRound(l);
+  return acc + roundOutcome(them, me) + me;
+}, 0);
 
-assert.strictEqual(score, 12855, "Part 1 failed")
+assert.strictEqual(score, 12855, "Part 1 failed");

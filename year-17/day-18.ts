@@ -1,52 +1,52 @@
-import assert from "node:assert"
+import assert from "node:assert";
 
-import {fetchInput, raise} from "../lib.ts"
+import {fetchInput, raise} from "../lib.ts";
 
-const input = await fetchInput(2017, 18)
+const input = await fetchInput(2017, 18);
 
-const instructionRe = /^(\w{3}) (\w)(?: (\S+))?$/
+const instructionRe = /^(\w{3}) (\w)(?: (\S+))?$/;
 const instructions = input.split("\n").map(l => {
-  const [, operation, register, val] = instructionRe.exec(l) ?? raise("Invalid instruction")
-  return {operation, register, val}
-})
+  const [, operation, register, val] = instructionRe.exec(l) ?? raise("Invalid instruction");
+  return {operation, register, val};
+});
 
-const registers: Record<string, number> = {}
+const registers: Record<string, number> = {};
 
-let i = 0
-let lastSound = 0
+let i = 0;
+let lastSound = 0;
 outer: while (true) {
-  const {operation, register, val} = instructions[i]
-  const parsedValue = Number(registers[val] ?? val)
+  const {operation, register, val} = instructions[i];
+  const parsedValue = Number(registers[val] ?? val);
 
   switch (operation) {
     case "snd":
-      lastSound = registers[register]
-      break
+      lastSound = registers[register];
+      break;
     case "set":
-      registers[register] = parsedValue
-      break
+      registers[register] = parsedValue;
+      break;
     case "add":
-      registers[register] += parsedValue
-      break
+      registers[register] += parsedValue;
+      break;
     case "mul":
-      registers[register] *= parsedValue
-      break
+      registers[register] *= parsedValue;
+      break;
     case "mod":
-      registers[register] %= parsedValue
-      break
+      registers[register] %= parsedValue;
+      break;
     case "rcv":
       if (registers[register] !== 0) {
-        break outer
+        break outer;
       }
-      break
+      break;
     case "jgz":
       if (registers[register] > 0) {
-        i += parsedValue
-        continue
+        i += parsedValue;
+        continue;
       }
-      break
+      break;
   }
-  i++
+  i++;
 }
 
-assert.strictEqual(lastSound, 7071, "Part 1 failed")
+assert.strictEqual(lastSound, 7071, "Part 1 failed");

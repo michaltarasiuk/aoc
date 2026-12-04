@@ -1,19 +1,19 @@
-import assert from "node:assert"
+import assert from "node:assert";
 
-import {fetchInput} from "../lib.ts"
+import {fetchInput} from "../lib.ts";
 
-const input = await fetchInput(2021, 1)
+const input = await fetchInput(2021, 1);
 
 function countIncreases(measurements: number[], windowSize: number) {
   return measurements.reduce((acc, depth, i) => {
     if (i >= windowSize && depth > measurements[i - windowSize]) {
-      acc++
+      acc++;
     }
-    return acc
-  }, 0)
+    return acc;
+  }, 0);
 }
 
-const depths = input.matchAll(/\d+/g).map(Number).toArray()
+const depths = input.matchAll(/\d+/g).map(Number).toArray();
 
-assert.strictEqual(countIncreases(depths, 1), 1559, "Part 1 failed")
-assert.strictEqual(countIncreases(depths, 3), 1600, "Part 2 failed")
+assert.strictEqual(countIncreases(depths, 1), 1559, "Part 1 failed");
+assert.strictEqual(countIncreases(depths, 3), 1600, "Part 2 failed");

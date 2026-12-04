@@ -1,41 +1,41 @@
-import assert from "node:assert"
+import assert from "node:assert";
 
-import {fetchInput, isDefined} from "../lib.ts"
+import {fetchInput, isDefined} from "../lib.ts";
 
-const input = await fetchInput(2025, 5)
+const input = await fetchInput(2025, 5);
 
-const [ranges, ids] = input.split("\n\n").map(p => p.split("\n"))
+const [ranges, ids] = input.split("\n\n").map(p => p.split("\n"));
 
 const freshRanges = ranges.map(r => {
-  const [start, end] = r.split("-")
-  return {start: Number(start), end: Number(end)}
-})
+  const [start, end] = r.split("-");
+  return {start: Number(start), end: Number(end)};
+});
 
 const mergedFreshRanges = freshRanges
   .toSorted((a, b) => a.start - b.start)
   .reduce<typeof freshRanges>((acc, r) => {
-    const last = acc.at(-1)
+    const last = acc.at(-1);
     if (!isDefined(last) || r.start > last.end) {
-      acc.push(r)
+      acc.push(r);
     } else if (r.end > last.end) {
-      last.end = r.end
+      last.end = r.end;
     }
-    return acc
-  }, [])
+    return acc;
+  }, []);
 
-const ingredientIds = ids.map(Number)
+const ingredientIds = ids.map(Number);
 
-let freshCount = 0
+let freshCount = 0;
 for (const id of ingredientIds) {
   for (const r of mergedFreshRanges) {
     if (id >= r.start && id <= r.end) {
-      freshCount++
-      break
+      freshCount++;
+      break;
     }
   }
 }
 
-const totalFreshIds = mergedFreshRanges.reduce((acc, r) => acc + (r.end - r.start + 1), 0)
+const totalFreshIds = mergedFreshRanges.reduce((acc, r) => acc + (r.end - r.start + 1), 0);
 
-assert.strictEqual(freshCount, 874, "Part 1 failed")
-assert.strictEqual(totalFreshIds, 348548952146313, "Part 2 failed")
+assert.strictEqual(freshCount, 874, "Part 1 failed");
+assert.strictEqual(totalFreshIds, 348548952146313, "Part 2 failed");

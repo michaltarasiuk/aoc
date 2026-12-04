@@ -1,52 +1,52 @@
-import assert from "node:assert"
+import assert from "node:assert";
 
-import {fetchInput, raise} from "../lib.ts"
+import {fetchInput, raise} from "../lib.ts";
 
-const input = await fetchInput(2017, 16)
+const input = await fetchInput(2017, 16);
 
-const PROGRAMS = "abcdefghijklmnop"
-const DANCE_COUNT = 1_000_000_000
+const PROGRAMS = "abcdefghijklmnop";
+const DANCE_COUNT = 1_000_000_000;
 
 function dance(moves: string[], ...programs: string[]) {
   for (const m of moves) {
-    const [, type, args] = m.match(/^([sxp])(.*)/) ?? raise("Invalid move")
-    const [arg1, arg2] = args.split("/")
+    const [, type, args] = m.match(/^([sxp])(.*)/) ?? raise("Invalid move");
+    const [arg1, arg2] = args.split("/");
     switch (type) {
       case "s": {
-        const n = Number(arg1)
-        programs.unshift(...programs.splice(-n))
-        break
+        const n = Number(arg1);
+        programs.unshift(...programs.splice(-n));
+        break;
       }
       case "x": {
-        const a = Number(arg1)
-        const b = Number(arg2)
-        ;[programs[a], programs[b]] = [programs[b], programs[a]]
-        break
+        const a = Number(arg1);
+        const b = Number(arg2);
+        [programs[a], programs[b]] = [programs[b], programs[a]];
+        break;
       }
       case "p": {
-        const a = programs.indexOf(arg1)
-        const b = programs.indexOf(arg2)
-        ;[programs[a], programs[b]] = [programs[b], programs[a]]
-        break
+        const a = programs.indexOf(arg1);
+        const b = programs.indexOf(arg2);
+        [programs[a], programs[b]] = [programs[b], programs[a]];
+        break;
       }
     }
   }
-  return programs.join("")
+  return programs.join("");
 }
 
-const moves = input.split(",")
+const moves = input.split(",");
 
-let programs = PROGRAMS
-let stepsToRepeat = 0
+let programs = PROGRAMS;
+let stepsToRepeat = 0;
 for (let i = 1; i <= DANCE_COUNT; i++) {
   if ((programs = dance(moves, ...programs)) === PROGRAMS) {
-    stepsToRepeat = i
-    break
+    stepsToRepeat = i;
+    break;
   }
 }
 for (let i = 1; i <= DANCE_COUNT % stepsToRepeat; i++) {
-  programs = dance(moves, ...programs)
+  programs = dance(moves, ...programs);
 }
 
-assert.strictEqual(dance(moves, ...PROGRAMS), "namdgkbhifpceloj", "Part 1 failed")
-assert.strictEqual(programs, "ibmchklnofjpdeag", "Part 2 failed")
+assert.strictEqual(dance(moves, ...PROGRAMS), "namdgkbhifpceloj", "Part 1 failed");
+assert.strictEqual(programs, "ibmchklnofjpdeag", "Part 2 failed");

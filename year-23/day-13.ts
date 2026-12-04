@@ -1,36 +1,36 @@
-import assert from "node:assert"
+import assert from "node:assert";
 
-import {fetchInput} from "../lib.ts"
+import {fetchInput} from "../lib.ts";
 
-const input = await fetchInput(2023, 13)
+const input = await fetchInput(2023, 13);
 
 function parsePattern(p: string) {
-  const rows = p.split("\n")
-  const cols: string[] = []
+  const rows = p.split("\n");
+  const cols: string[] = [];
   for (const [...r] of rows) {
     for (const [i, v] of r.entries()) {
-      cols[i] ??= ""
-      cols[i] += v
+      cols[i] ??= "";
+      cols[i] += v;
     }
   }
-  return [rows, cols] as const
+  return [rows, cols] as const;
 }
 
 function calcReflection(lines: string[]) {
   for (const k of lines.keys().drop(1)) {
-    const a = lines.slice(0, k).reverse().join("")
-    const b = lines.slice(k).join("")
+    const a = lines.slice(0, k).reverse().join("");
+    const b = lines.slice(k).join("");
     if (b.startsWith(a) || a.startsWith(b)) {
-      return k
+      return k;
     }
   }
-  return 0
+  return 0;
 }
 
 const totalReflection = input
   .split("\n\n")
   .map(parsePattern)
   .map(([r, c]) => Math.max(calcReflection(r) * 100, calcReflection(c)))
-  .reduce((acc, v) => acc + v, 0)
+  .reduce((acc, v) => acc + v, 0);
 
-assert.strictEqual(totalReflection, 30705, "Part 1 failed")
+assert.strictEqual(totalReflection, 30705, "Part 1 failed");
