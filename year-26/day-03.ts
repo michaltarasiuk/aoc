@@ -38,17 +38,10 @@ for (const y of grid.keys()) {
     if (grid[y][x] !== TREE) continue;
 
     const s = square({x, y});
-    function anyOutside() {
-      return s.points().some(({x, y}) => !grid[y]?.[x]);
-    }
-    function allTrees() {
-      return s.points().every(({x, y}) => grid[y][x] === TREE);
-    }
-
-    while (true) {
-      if (anyOutside()) break;
-      if (allTrees()) squareCount++;
-
+    while (s.points().every(({x, y}) => grid[y]?.[x])) {
+      if (s.points().every(({x, y}) => grid[y][x] === TREE)) {
+        squareCount++;
+      }
       s.expand();
     }
   }
