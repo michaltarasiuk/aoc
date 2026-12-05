@@ -4,6 +4,8 @@ import {fetchInput} from "../lib";
 
 const input = await fetchInput(2026, 5);
 
+const MAX_DIGITS = 4;
+
 function pressFor(label: string): (display: string) => string {
   let m: RegExpMatchArray | null;
   if ((m = label.match(/^\[(?<a>\d+)\]$/))) {
@@ -31,24 +33,39 @@ function pressFor(label: string): (display: string) => string {
   throw new Error(`Unknown button: ${label}`);
 }
 
+function sum(displays: Set<string>) {
+  return displays
+    .values()
+    .map(Number)
+    .reduce((sum, n) => sum + n, 0);
+}
+
 const buttons = input.split(" ").map(label => ({
   label,
   press: pressFor(label),
 }));
 
-const displayBySequence = new Map<string, string>();
+let frontier = ["0"];
+const reachable = new Set(frontier);
+let reachableInThree = new Set<string>();
 
-for (const a of buttons) {
-  displayBySequence.set(a.label, a.press("0"));
-  for (const b of buttons) {
-    displayBySequence.set(a.label + b.label, b.press(a.press("0")));
-    for (const c of buttons) {
-      displayBySequence.set(a.label + b.label + c.label, c.press(b.press(a.press("0"))));
+for (let presses = 1; frontier.length > 0; presses++) {
+  const nextFrontier: string[] = [];
+  for (const display of frontier) {
+    for (const button of buttons) {
+      const next = button.press(display);
+      if (reachable.has(next) || next.length > MAX_DIGITS) {
+        continue;
+      }
+      nextFrontier.push(next);
+      reachable.add(next);
     }
+  }
+  frontier = nextFrontier;
+  if (presses === 3) {
+    reachableInThree = new Set(reachable);
   }
 }
 
-const reachable = new Set(displayBySequence.values().map(Number));
-const reachableSum = reachable.values().reduce((sum, n) => sum + n, 0);
-
-assert.strictEqual(reachableSum, 24359, "Part 1 failed");
+assert.strictEqual(sum(reachableInThree), 24359, "Part 1 failed");
+assert.strictEqual(sum(reachable), 37891524, "Part 2 failed");
