@@ -31,13 +31,10 @@ function pressFor(label: string): (display: string) => string {
   throw new Error(`Unknown button: ${label}`);
 }
 
-const buttons = input
-  .trim()
-  .split(" ")
-  .map(label => ({
-    label,
-    press: pressFor(label),
-  }));
+const buttons = input.split(" ").map(label => ({
+  label,
+  press: pressFor(label),
+}));
 
 const displayBySequence = new Map<string, string>();
 
