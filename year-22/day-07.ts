@@ -63,6 +63,6 @@ for (const [[cmd, arg], ...output] of cmds) {
 
 const totalSize = Object.values(filesystem)
   .filter(size => size <= 100_000)
-  .reduce((a, b) => a + b, 0);
+  .reduce((a, b) => a + b);
 
 assert.strictEqual(totalSize, 1306611, "Part 1 failed");

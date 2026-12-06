@@ -22,7 +22,7 @@ const totalJoltage = banks.map(b => findMaxJoltage(b, 2)).reduce((a, b) => a + b
 
 const totalJoltageWithTwelveBatteries = banks
   .map(b => findMaxJoltage(b, 12))
-  .reduce((a, b) => a + b, 0);
+  .reduce((a, b) => a + b);
 
 assert.strictEqual(totalJoltage, 17095, "Part 1 failed");
 assert.strictEqual(totalJoltageWithTwelveBatteries, 168794698570517, "Part 2 failed");
