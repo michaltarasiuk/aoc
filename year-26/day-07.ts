@@ -38,8 +38,8 @@ function resolverFor(rest: string): Resolve {
   throw new Error(`Unknown instruction: ${rest}`);
 }
 
-const resolvers = input.split("\n").map(line => {
-  const [name, rest] = line.split(/ (.*)/);
+const resolvers = input.split("\n").map(l => {
+  const [name, rest] = l.split(/ (.*)/);
   return {name, resolve: resolverFor(rest)};
 });
 
