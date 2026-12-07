@@ -10,51 +10,79 @@ interface Point {
 }
 
 type Known = Map<string, Point>;
-type Resolve = (known: Known) => Point | null;
 
-function resolverFor(rest: string): Resolve {
+type Instruction =
+  | {type: "at"; x: number; y: number}
+  | {type: "from"; from: string; dx: number; dy: number}
+  | {type: "between"; a: string; b: string};
+
+function parseInstruction(instruction: string): Instruction {
   let m: RegExpMatchArray | null;
-  if ((m = rest.match(/^is at (?<x>[+-]?\d+),(?<y>[+-]?\d+)$/))) {
-    const point = {x: Number(m.groups!.x), y: Number(m.groups!.y)};
-    return () => point;
+  if ((m = instruction.match(/^is at (?<x>[+-]?\d+),(?<y>[+-]?\d+)$/))) {
+    const x = Number(m.groups!.x);
+    const y = Number(m.groups!.y);
+
+    return {type: "at", x, y};
   }
-  if ((m = rest.match(/^is (?<dx>[+-]?\d+),(?<dy>[+-]?\d+) from (?<from>[A-Z]+)$/))) {
+  if ((m = instruction.match(/^is (?<dx>[+-]?\d+),(?<dy>[+-]?\d+) from (?<from>[A-Z]+)$/))) {
+    const from = m.groups!.from;
     const dx = Number(m.groups!.dx);
     const dy = Number(m.groups!.dy);
-    const from = m.groups!.from;
-    return known => {
-      const p = known.get(from);
-      return isDefined(p) ? {x: p.x + dx, y: p.y + dy} : null;
-    };
+
+    return {type: "from", from, dx, dy};
   }
-  if ((m = rest.match(/^is between (?<a>[A-Z]+) and (?<b>[A-Z]+)$/))) {
-    const {a, b} = m.groups!;
-    return known => {
-      const pa = known.get(a);
-      const pb = known.get(b);
-      return isDefined(pa) && isDefined(pb) ? {x: (pa.x + pb.x) / 2, y: (pa.y + pb.y) / 2} : null;
-    };
+  if ((m = instruction.match(/^is between (?<a>[A-Z]+) and (?<b>[A-Z]+)$/))) {
+    const a = m.groups!.a;
+    const b = m.groups!.b;
+
+    return {type: "between", a, b};
   }
-  throw new Error(`Unknown instruction: ${rest}`);
+  throw new Error(`Unknown instruction: ${instruction}`);
 }
 
-const resolvers = input.split("\n").map(l => {
-  const [name, rest] = l.split(/ (.*)/);
-  return {name, resolve: resolverFor(rest)};
-});
+function resolve(instruction: Instruction, known: Known): Point | null {
+  switch (instruction.type) {
+    case "at": {
+      return {x: instruction.x, y: instruction.y};
+    }
+    case "from": {
+      const from = known.get(instruction.from);
+      if (!isDefined(from)) return null;
+
+      return {x: from.x + instruction.dx, y: from.y + instruction.dy};
+    }
+    case "between": {
+      const a = known.get(instruction.a);
+      const b = known.get(instruction.b);
+      if (!isDefined(a) || !isDefined(b)) return null;
+
+      return {x: (a.x + b.x) / 2, y: (a.y + b.y) / 2};
+    }
+    default: {
+      instruction satisfies never;
+    }
+  }
+}
+
+function parseRule(rule: string) {
+  const [name, instruction] = rule.split(/ (.*)/);
+  return {name, instruction: parseInstruction(instruction)};
+}
+
+const rules = input.split("\n").map(l => parseRule(l));
 
 const known: Known = new Map();
-const queue = resolvers;
+const queue = [...rules];
 let shovel: Point | undefined;
 
 while (!isDefined(shovel)) {
-  const resolver = queue.shift()!;
-  const resolved = resolver.resolve(known);
+  const rule = queue.shift()!;
+  const resolved = resolve(rule.instruction, known);
   if (isDefined(resolved)) {
-    known.set(resolver.name, resolved);
-    if (resolver.name === "SHOVEL") shovel = resolved;
+    known.set(rule.name, resolved);
+    if (rule.name === "SHOVEL") shovel = resolved;
   } else {
-    queue.push(resolver);
+    queue.push(rule);
   }
 }
 
