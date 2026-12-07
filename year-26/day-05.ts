@@ -1,71 +1,65 @@
 import assert from "node:assert";
 
-import {fetchInput} from "../lib";
+import {fetchInput} from "../lib.ts";
 
 const input = await fetchInput(2026, 5);
 
+const START_DISPLAY = "0";
 const MAX_DIGITS = 4;
+const MAX_PRESSES = 3;
 
-function pressFor(label: string): (display: string) => string {
+function parseButton(button: string): (display: string) => string {
   let m: RegExpMatchArray | null;
-  if ((m = label.match(/^\[(?<a>\d+)\]$/))) {
-    const a = m.groups!.a;
-    return display => String(Number(display + a));
+  if ((m = button.match(/^\[(?<n>\d+)\]$/))) {
+    const n = m.groups!.n;
+    return display => String(Number(display + n));
   }
-  if ((m = label.match(/^\[\*(?<a>\d+)\]$/))) {
-    const a = Number(m.groups!.a);
-    return display => String(Number(display) * a);
+  if ((m = button.match(/^\[\*(?<n>\d+)\]$/))) {
+    const n = Number(m.groups!.n);
+    return display => String(Number(display) * n);
   }
-  if ((m = label.match(/^\[\/(?<a>\d+)\]$/))) {
-    const a = Number(m.groups!.a);
-    return display => String(Math.floor(Number(display) / a));
+  if ((m = button.match(/^\[\/(?<n>\d+)\]$/))) {
+    const n = Number(m.groups!.n);
+    return display => String(Math.floor(Number(display) / n));
   }
-  if ((m = label.match(/^\[(?<from>\d+)->(?<to>\d+)\]$/))) {
-    const {from, to} = m.groups!;
+  if ((m = button.match(/^\[(?<from>\d+)->(?<to>\d+)\]$/))) {
+    const from = m.groups!.from;
+    const to = m.groups!.to;
     return display => display.replaceAll(from, to);
   }
-  if (label === "[oct]") {
+  if (button === "[oct]") {
     return display => Number(display).toString(8);
   }
-  if (label === "[bksp]") {
-    return display => display.slice(0, -1) || "0";
+  if (button === "[bksp]") {
+    return display => display.slice(0, -1) || START_DISPLAY;
   }
-  throw new Error(`Unknown button: ${label}`);
+  throw new Error(`Unknown button: ${button}`);
 }
 
 function sum(displays: Set<string>) {
   return displays
     .values()
     .map(Number)
-    .reduce((sum, n) => sum + n, 0);
+    .reduce((a, b) => a + b, 0);
 }
 
-const buttons = input.split(" ").map(label => ({
-  label,
-  press: pressFor(label),
-}));
+const buttons = input.split(" ").map(b => parseButton(b));
 
-let frontier = ["0"];
-const reachable = new Set(frontier);
-let reachableInThree = new Set<string>();
+const queue = [{display: START_DISPLAY, pressCount: 0}];
+const visited = new Set([START_DISPLAY]);
+const quickDisplays = new Set([START_DISPLAY]);
 
-for (let presses = 1; frontier.length > 0; presses++) {
-  const nextFrontier: string[] = [];
-  for (const display of frontier) {
-    for (const button of buttons) {
-      const next = button.press(display);
-      if (reachable.has(next) || next.length > MAX_DIGITS) {
-        continue;
-      }
-      nextFrontier.push(next);
-      reachable.add(next);
-    }
-  }
-  frontier = nextFrontier;
-  if (presses === 3) {
-    reachableInThree = new Set(reachable);
+while (queue.length > 0) {
+  const {display, pressCount} = queue.shift()!;
+  for (const press of buttons) {
+    const nextDisplay = press(display);
+    if (nextDisplay.length > MAX_DIGITS || visited.has(nextDisplay)) continue;
+
+    visited.add(nextDisplay);
+    queue.push({display: nextDisplay, pressCount: pressCount + 1});
+    if (pressCount < MAX_PRESSES) quickDisplays.add(nextDisplay);
   }
 }
 
-assert.strictEqual(sum(reachableInThree), 24359, "Part 1 failed");
-assert.strictEqual(sum(reachable), 37891524, "Part 2 failed");
+assert.strictEqual(sum(quickDisplays), 24359, "Part 1 failed");
+assert.strictEqual(sum(visited), 37891524, "Part 2 failed");
