@@ -1,6 +1,6 @@
 import assert from "node:assert";
 
-import {fetchInput, isDefined} from "../lib.ts";
+import {assertNever, fetchInput, isDefined} from "../lib.ts";
 
 const input = await fetchInput(2026, 7);
 
@@ -59,7 +59,7 @@ function resolve(instruction: Instruction, known: Known): Point | null {
       return {x: (a.x + b.x) / 2, y: (a.y + b.y) / 2};
     }
     default: {
-      instruction satisfies never;
+      assertNever(instruction);
     }
   }
 }

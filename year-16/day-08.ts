@@ -1,6 +1,6 @@
 import assert from "node:assert";
 
-import {fetchInput, raise} from "../lib.ts";
+import {assertNever, fetchInput, raise} from "../lib.ts";
 
 const input = await fetchInput(2016, 8);
 
@@ -54,6 +54,9 @@ for (const l of input.split("\n")) {
         screen[y][op.index] = column[(y - op.amount + TALL) % TALL];
       }
       break;
+    }
+    default: {
+      assertNever(op);
     }
   }
 }

@@ -19,6 +19,10 @@ export function raise(message: string): never {
   throw new Error(message);
 }
 
+export function assertNever(value: never): never {
+  throw new Error(`Unexpected value: ${JSON.stringify(value)}`);
+}
+
 export function isDefined<T>(v: T): v is NonNullable<T> {
   return v !== undefined && v !== null;
 }
