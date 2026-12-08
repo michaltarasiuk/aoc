@@ -20,9 +20,13 @@ function fewestInstructions(barcode: string) {
   return count;
 }
 
-const totalInstructions = input
+const separateInstructions = input
   .split("\n")
   .map(l => fewestInstructions(l))
   .reduce((a, b) => a + b);
 
-assert.strictEqual(totalInstructions, 7979, "Part 1 failed");
+const joinedBarcode = input.replaceAll("\n", "");
+const joinedInstructions = fewestInstructions(joinedBarcode);
+
+assert.strictEqual(separateInstructions, 7979, "Part 1 failed");
+assert.strictEqual(joinedInstructions, 1724, "Part 2 failed");
