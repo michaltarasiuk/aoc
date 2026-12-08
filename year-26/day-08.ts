@@ -22,4 +22,3 @@ for (let i = 1; sequence.length < to; i++) {
 const password = sequence.slice(from, to);
 
 assert.strictEqual(password, "dqgcpfcbfqgcbvdq", "Part 1 failed");
-o;
