@@ -4,21 +4,15 @@ import {fetchInput} from "../lib.ts";
 
 const input = await fetchInput(2026, 8);
 
-const {seed, passwordStart, passwordLength} = input.match(
-  new RegExp(
-    "^Seed: (?<seed>[a-z]+)\\n" +
-      "Password start: (?<passwordStart>\\d+)\\n" +
-      "Password length: (?<passwordLength>\\d+)$",
-  ),
-)!.groups!;
-const from = Number(passwordStart) - 1;
-const to = from + Number(passwordLength);
+const [seed, ...parameters] = input.split("\n").map(line => line.split(": ")[1]);
+const [passwordStart, passwordLength] = parameters.map(Number);
+const passwordIndex = passwordStart - 1;
 
-let sequence = seed;
-for (let i = 1; sequence.length < to; i++) {
-  sequence += [...sequence.slice(i - 1, i - 1 + i)].reverse().join("");
+let letters = seed;
+for (let step = 1; letters.length < passwordIndex + passwordLength; step++) {
+  letters += [...letters.slice(step - 1, step - 1 + step)].reverse().join("");
 }
 
-const password = sequence.slice(from, to);
+const password = letters.slice(passwordIndex, passwordIndex + passwordLength);
 
 assert.strictEqual(password, "dqgcpfcbfqgcbvdq", "Part 1 failed");
