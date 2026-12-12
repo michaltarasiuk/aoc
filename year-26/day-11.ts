@@ -13,8 +13,8 @@ const instructionRe = new RegExp(`^acc = ${expression}${condition}$`);
 const instructions = input.split("\n");
 
 let acc = 2026;
-for (const instruction of instructions) {
-  const {a, sign, b, compare, limit} = instruction.match(instructionRe)!.groups!;
+for (const i of instructions) {
+  const {a, sign, b, compare, limit} = i.match(instructionRe)!.groups!;
 
   if (compare === "<" && acc >= Number(limit)) continue;
   if (compare === ">" && acc <= Number(limit)) continue;
